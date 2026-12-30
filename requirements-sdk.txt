@@ -1,0 +1,2 @@
+# Optional. Only for the official Future AGI Agent Learning Kit path (Python 3.12-3.14; 3.15 does not resolve).
+agent-learning-kit==0.3.9
