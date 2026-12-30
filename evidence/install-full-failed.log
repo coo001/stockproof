@@ -1,0 +1,54 @@
+Collecting agent-learning-kit
+  Downloading agent_learning_kit-0.3.9-py3-none-any.whl.metadata (18 kB)
+Collecting claude-agent-sdk<0.3,>=0.2.140 (from agent-learning-kit)
+  Downloading claude_agent_sdk-0.2.205-py3-none-macosx_11_0_arm64.whl.metadata (14 kB)
+Collecting cryptography>=43 (from agent-learning-kit)
+  Downloading cryptography-51.0.1-cp315-abi3.abi3t-macosx_11_0_arm64.whl.metadata (4.5 kB)
+Collecting fi-instrumentation-otel>=0.1.16 (from agent-learning-kit)
+  Downloading fi_instrumentation_otel-1.5.2-py3-none-any.whl.metadata (19 kB)
+Collecting agent-learning-kit
+  Downloading agent_learning_kit-0.3.8-py3-none-any.whl.metadata (17 kB)
+INFO: pip is looking at multiple versions of agent-learning-kit to determine which version is compatible with other requirements. This could take a while.
+  Downloading agent_learning_kit-0.3.7-py3-none-any.whl.metadata (16 kB)
+  Downloading agent_learning_kit-0.3.6-py3-none-any.whl.metadata (16 kB)
+  Downloading agent_learning_kit-0.3.5-py3-none-any.whl.metadata (16 kB)
+  Downloading agent_learning_kit-0.3.4-py3-none-any.whl.metadata (16 kB)
+  Downloading agent_learning_kit-0.3.3-py3-none-any.whl.metadata (16 kB)
+  Downloading agent_learning_kit-0.3.2-py3-none-any.whl.metadata (16 kB)
+INFO: pip is still looking at multiple versions of agent-learning-kit to determine which version is compatible with other requirements. This could take a while.
+  Downloading agent_learning_kit-0.3.1-py3-none-any.whl.metadata (16 kB)
+  Downloading agent_learning_kit-0.3.0-py3-none-any.whl.metadata (16 kB)
+  Downloading agent_learning_kit-0.2.3-py3-none-any.whl.metadata (16 kB)
+  Downloading agent_learning_kit-0.2.2-py3-none-any.whl.metadata (16 kB)
+  Downloading agent_learning_kit-0.2.1-py3-none-any.whl.metadata (16 kB)
+INFO: This is taking longer than usual. You might need to provide the dependency resolver with stricter constraints to reduce runtime. See https://pip.pypa.io/warnings/backtracking for guidance. If you want to abort this run, press Ctrl + C.
+  Downloading agent_learning_kit-0.2.0-py3-none-any.whl.metadata (16 kB)
+  Downloading agent_learning_kit-0.1.0-py3-none-any.whl.metadata (16 kB)
+ERROR: Cannot install agent-learning-kit==0.1.0, agent-learning-kit==0.2.0, agent-learning-kit==0.2.1, agent-learning-kit==0.2.2, agent-learning-kit==0.2.3, agent-learning-kit==0.3.0, agent-learning-kit==0.3.1, agent-learning-kit==0.3.2, agent-learning-kit==0.3.3, agent-learning-kit==0.3.4, agent-learning-kit==0.3.5, agent-learning-kit==0.3.6, agent-learning-kit==0.3.7, agent-learning-kit==0.3.8 and agent-learning-kit==0.3.9 because these package versions have conflicting dependencies.
+
+The conflict is caused by:
+    agent-learning-kit 0.3.9 depends on gepa>=0.0.17
+    agent-learning-kit 0.3.8 depends on gepa>=0.0.17
+    agent-learning-kit 0.3.7 depends on gepa>=0.0.17
+    agent-learning-kit 0.3.6 depends on gepa>=0.0.17
+    agent-learning-kit 0.3.5 depends on gepa>=0.0.17
+    agent-learning-kit 0.3.4 depends on gepa>=0.0.17
+    agent-learning-kit 0.3.3 depends on gepa>=0.0.17
+    agent-learning-kit 0.3.2 depends on gepa>=0.0.17
+    agent-learning-kit 0.3.1 depends on gepa>=0.0.17
+    agent-learning-kit 0.3.0 depends on gepa>=0.0.17
+    agent-learning-kit 0.2.3 depends on gepa>=0.0.17
+    agent-learning-kit 0.2.2 depends on gepa>=0.0.17
+    agent-learning-kit 0.2.1 depends on gepa>=0.0.17
+    agent-learning-kit 0.2.0 depends on gepa>=0.0.17
+    agent-learning-kit 0.1.0 depends on gepa>=0.0.17
+
+Additionally, some packages in these conflicts have no matching distributions available for your environment:
+    gepa
+
+To fix this you could try to:
+1. loosen the range of package versions you've specified
+2. remove package versions to allow pip to attempt to solve the dependency conflict
+
+ERROR: ResolutionImpossible: for help visit https://pip.pypa.io/en/latest/topics/dependency-resolution/#dealing-with-dependency-conflicts
+exit 1

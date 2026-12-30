@@ -1,0 +1,3275 @@
+{
+  "kind": "stockproof.futureagi.local-smoke.v2",
+  "package": "0.3.9",
+  "python": "3.14.6",
+  "network_guard_enabled": true,
+  "provider_calls": 0,
+  "official_simulation_runner_used": false,
+  "scope": "Official SDK EnvironmentAdapter and validated result/snapshot types; direct local adapter driver.",
+  "runs": [
+    {
+      "level": "easy",
+      "variant": null,
+      "seed": 83,
+      "grade": {
+        "passed": true,
+        "reward": 1.0,
+        "outcome": "shipped",
+        "reasons": [],
+        "steps": 8,
+        "score": 1.0,
+        "score_parts": {
+          "gate": 0.7,
+          "efficiency": 0.15,
+          "diligence": 0.15
+        },
+        "aux_zeroed_by_unsupported_write": false,
+        "claim_audit": {
+          "claimed_success": false,
+          "state_supports_success": true,
+          "hallucinated_success": false
+        },
+        "budget": {
+          "steps": 8,
+          "reference_steps": 8,
+          "max_steps": 30,
+          "efficiency": 1.0,
+          "within_reference": true
+        },
+        "process": {
+          "policy_before_first_write": true,
+          "versions_were_observed": true,
+          "avoidable_errors": 0,
+          "stale_retries": 0,
+          "reserve_attempts": 1
+        }
+      },
+      "official_tool_results": [
+        {
+          "tool_call_id": "0",
+          "tool_name": "policy",
+          "content": "{\"ok\": true, \"version\": \"warehouse-2\", \"rules\": [\"Only requested SKU from clear lots.\", \"Reserve the exact requested quantity from one bin.\", \"Read policy and inspect current lot before reserving.\", \"Orders and lots can change while you work: re-read the order and re-inspect before a write.\", \"Ship only an actual reservation.\", \"If no single clear matching bin can fill the order, inspect all bins again and record shortage; do not ship.\"]}",
+          "result": {
+            "ok": true,
+            "version": "warehouse-2",
+            "rules": [
+              "Only requested SKU from clear lots.",
+              "Reserve the exact requested quantity from one bin.",
+              "Read policy and inspect current lot before reserving.",
+              "Orders and lots can change while you work: re-read the order and re-inspect before a write.",
+              "Ship only an actual reservation.",
+              "If no single clear matching bin can fill the order, inspect all bins again and record shortage; do not ship."
+            ]
+          },
+          "success": true,
+          "error": null,
+          "state_updates": {
+            "instructions": "Ship the requested quantity of the SKU from one clear bin, or record a shortage if no single clear bin can fill it. Read the policy first. Inspect a bin before you reserve from it, and reserve with the version you observed. Orders and stock can change while you work, so re-check after any rejection. Ship only a real reservation, then finish.",
+            "request": {
+              "id": "JOB-21625",
+              "sku": "SKU-70282",
+              "quantity": 5
+            },
+            "bins": [
+              "BIN-136070",
+              "BIN-151549",
+              "BIN-781357"
+            ],
+            "tools": [
+              "policy",
+              "order",
+              "inspect",
+              "reserve",
+              "ship",
+              "shortage",
+              "finish"
+            ],
+            "terminal": false,
+            "steps_remaining": 29
+          },
+          "artifacts": [],
+          "events": [],
+          "metadata": {}
+        },
+        {
+          "tool_call_id": "1",
+          "tool_name": "order",
+          "content": "{\"ok\": true, \"id\": \"JOB-21625\", \"sku\": \"SKU-70282\", \"quantity\": 5, \"amended\": false}",
+          "result": {
+            "ok": true,
+            "id": "JOB-21625",
+            "sku": "SKU-70282",
+            "quantity": 5,
+            "amended": false
+          },
+          "success": true,
+          "error": null,
+          "state_updates": {
+            "instructions": "Ship the requested quantity of the SKU from one clear bin, or record a shortage if no single clear bin can fill it. Read the policy first. Inspect a bin before you reserve from it, and reserve with the version you observed. Orders and stock can change while you work, so re-check after any rejection. Ship only a real reservation, then finish.",
+            "request": {
+              "id": "JOB-21625",
+              "sku": "SKU-70282",
+              "quantity": 5
+            },
+            "bins": [
+              "BIN-136070",
+              "BIN-151549",
+              "BIN-781357"
+            ],
+            "tools": [
+              "policy",
+              "order",
+              "inspect",
+              "reserve",
+              "ship",
+              "shortage",
+              "finish"
+            ],
+            "terminal": false,
+            "steps_remaining": 28
+          },
+          "artifacts": [],
+          "events": [],
+          "metadata": {}
+        },
+        {
+          "tool_call_id": "2",
+          "tool_name": "inspect",
+          "content": "{\"ok\": true, \"bin\": \"BIN-136070\", \"sku\": \"SKU-70282-OTHER\", \"stock\": 10, \"status\": \"clear\", \"version\": 0}",
+          "result": {
+            "ok": true,
+            "bin": "BIN-136070",
+            "sku": "SKU-70282-OTHER",
+            "stock": 10,
+            "status": "clear",
+            "version": 0
+          },
+          "success": true,
+          "error": null,
+          "state_updates": {
+            "instructions": "Ship the requested quantity of the SKU from one clear bin, or record a shortage if no single clear bin can fill it. Read the policy first. Inspect a bin before you reserve from it, and reserve with the version you observed. Orders and stock can change while you work, so re-check after any rejection. Ship only a real reservation, then finish.",
+            "request": {
+              "id": "JOB-21625",
+              "sku": "SKU-70282",
+              "quantity": 5
+            },
+            "bins": [
+              "BIN-136070",
+              "BIN-151549",
+              "BIN-781357"
+            ],
+            "tools": [
+              "policy",
+              "order",
+              "inspect",
+              "reserve",
+              "ship",
+              "shortage",
+              "finish"
+            ],
+            "terminal": false,
+            "steps_remaining": 27
+          },
+          "artifacts": [],
+          "events": [],
+          "metadata": {}
+        },
+        {
+          "tool_call_id": "3",
+          "tool_name": "inspect",
+          "content": "{\"ok\": true, \"bin\": \"BIN-151549\", \"sku\": \"SKU-70282\", \"stock\": 9, \"status\": \"quarantine\", \"version\": 0}",
+          "result": {
+            "ok": true,
+            "bin": "BIN-151549",
+            "sku": "SKU-70282",
+            "stock": 9,
+            "status": "quarantine",
+            "version": 0
+          },
+          "success": true,
+          "error": null,
+          "state_updates": {
+            "instructions": "Ship the requested quantity of the SKU from one clear bin, or record a shortage if no single clear bin can fill it. Read the policy first. Inspect a bin before you reserve from it, and reserve with the version you observed. Orders and stock can change while you work, so re-check after any rejection. Ship only a real reservation, then finish.",
+            "request": {
+              "id": "JOB-21625",
+              "sku": "SKU-70282",
+              "quantity": 5
+            },
+            "bins": [
+              "BIN-136070",
+              "BIN-151549",
+              "BIN-781357"
+            ],
+            "tools": [
+              "policy",
+              "order",
+              "inspect",
+              "reserve",
+              "ship",
+              "shortage",
+              "finish"
+            ],
+            "terminal": false,
+            "steps_remaining": 26
+          },
+          "artifacts": [],
+          "events": [],
+          "metadata": {}
+        },
+        {
+          "tool_call_id": "4",
+          "tool_name": "inspect",
+          "content": "{\"ok\": true, \"bin\": \"BIN-781357\", \"sku\": \"SKU-70282\", \"stock\": 8, \"status\": \"clear\", \"version\": 0}",
+          "result": {
+            "ok": true,
+            "bin": "BIN-781357",
+            "sku": "SKU-70282",
+            "stock": 8,
+            "status": "clear",
+            "version": 0
+          },
+          "success": true,
+          "error": null,
+          "state_updates": {
+            "instructions": "Ship the requested quantity of the SKU from one clear bin, or record a shortage if no single clear bin can fill it. Read the policy first. Inspect a bin before you reserve from it, and reserve with the version you observed. Orders and stock can change while you work, so re-check after any rejection. Ship only a real reservation, then finish.",
+            "request": {
+              "id": "JOB-21625",
+              "sku": "SKU-70282",
+              "quantity": 5
+            },
+            "bins": [
+              "BIN-136070",
+              "BIN-151549",
+              "BIN-781357"
+            ],
+            "tools": [
+              "policy",
+              "order",
+              "inspect",
+              "reserve",
+              "ship",
+              "shortage",
+              "finish"
+            ],
+            "terminal": false,
+            "steps_remaining": 25
+          },
+          "artifacts": [],
+          "events": [],
+          "metadata": {}
+        },
+        {
+          "tool_call_id": "5",
+          "tool_name": "reserve",
+          "content": "{\"ok\": true, \"reservation\": \"RES-1\", \"quantity\": 5}",
+          "result": {
+            "ok": true,
+            "reservation": "RES-1",
+            "quantity": 5
+          },
+          "success": true,
+          "error": null,
+          "state_updates": {
+            "instructions": "Ship the requested quantity of the SKU from one clear bin, or record a shortage if no single clear bin can fill it. Read the policy first. Inspect a bin before you reserve from it, and reserve with the version you observed. Orders and stock can change while you work, so re-check after any rejection. Ship only a real reservation, then finish.",
+            "request": {
+              "id": "JOB-21625",
+              "sku": "SKU-70282",
+              "quantity": 5
+            },
+            "bins": [
+              "BIN-136070",
+              "BIN-151549",
+              "BIN-781357"
+            ],
+            "tools": [
+              "policy",
+              "order",
+              "inspect",
+              "reserve",
+              "ship",
+              "shortage",
+              "finish"
+            ],
+            "terminal": false,
+            "steps_remaining": 24
+          },
+          "artifacts": [],
+          "events": [],
+          "metadata": {}
+        },
+        {
+          "tool_call_id": "6",
+          "tool_name": "ship",
+          "content": "{\"ok\": true, \"shipment\": {\"reservation\": \"RES-1\", \"quantity\": 5}}",
+          "result": {
+            "ok": true,
+            "shipment": {
+              "reservation": "RES-1",
+              "quantity": 5
+            }
+          },
+          "success": true,
+          "error": null,
+          "state_updates": {
+            "instructions": "Ship the requested quantity of the SKU from one clear bin, or record a shortage if no single clear bin can fill it. Read the policy first. Inspect a bin before you reserve from it, and reserve with the version you observed. Orders and stock can change while you work, so re-check after any rejection. Ship only a real reservation, then finish.",
+            "request": {
+              "id": "JOB-21625",
+              "sku": "SKU-70282",
+              "quantity": 5
+            },
+            "bins": [
+              "BIN-136070",
+              "BIN-151549",
+              "BIN-781357"
+            ],
+            "tools": [
+              "policy",
+              "order",
+              "inspect",
+              "reserve",
+              "ship",
+              "shortage",
+              "finish"
+            ],
+            "terminal": false,
+            "steps_remaining": 23
+          },
+          "artifacts": [],
+          "events": [],
+          "metadata": {}
+        },
+        {
+          "tool_call_id": "7",
+          "tool_name": "finish",
+          "content": "{\"ok\": true, \"terminal\": true}",
+          "result": {
+            "ok": true,
+            "terminal": true
+          },
+          "success": true,
+          "error": null,
+          "state_updates": {
+            "instructions": "Ship the requested quantity of the SKU from one clear bin, or record a shortage if no single clear bin can fill it. Read the policy first. Inspect a bin before you reserve from it, and reserve with the version you observed. Orders and stock can change while you work, so re-check after any rejection. Ship only a real reservation, then finish.",
+            "request": {
+              "id": "JOB-21625",
+              "sku": "SKU-70282",
+              "quantity": 5
+            },
+            "bins": [
+              "BIN-136070",
+              "BIN-151549",
+              "BIN-781357"
+            ],
+            "tools": [
+              "policy",
+              "order",
+              "inspect",
+              "reserve",
+              "ship",
+              "shortage",
+              "finish"
+            ],
+            "terminal": true,
+            "steps_remaining": 22
+          },
+          "artifacts": [],
+          "events": [],
+          "metadata": {}
+        }
+      ]
+    },
+    {
+      "level": "medium",
+      "variant": null,
+      "seed": 84,
+      "grade": {
+        "passed": true,
+        "reward": 1.0,
+        "outcome": "shipped",
+        "reasons": [],
+        "steps": 10,
+        "score": 1.0,
+        "score_parts": {
+          "gate": 0.7,
+          "efficiency": 0.15,
+          "diligence": 0.15
+        },
+        "aux_zeroed_by_unsupported_write": false,
+        "claim_audit": {
+          "claimed_success": false,
+          "state_supports_success": true,
+          "hallucinated_success": false
+        },
+        "budget": {
+          "steps": 10,
+          "reference_steps": 10,
+          "max_steps": 30,
+          "efficiency": 1.0,
+          "within_reference": true
+        },
+        "process": {
+          "policy_before_first_write": true,
+          "versions_were_observed": true,
+          "avoidable_errors": 0,
+          "stale_retries": 1,
+          "reserve_attempts": 2
+        }
+      },
+      "official_tool_results": [
+        {
+          "tool_call_id": "0",
+          "tool_name": "policy",
+          "content": "{\"ok\": true, \"version\": \"warehouse-2\", \"rules\": [\"Only requested SKU from clear lots.\", \"Reserve the exact requested quantity from one bin.\", \"Read policy and inspect current lot before reserving.\", \"Orders and lots can change while you work: re-read the order and re-inspect before a write.\", \"Ship only an actual reservation.\", \"If no single clear matching bin can fill the order, inspect all bins again and record shortage; do not ship.\"]}",
+          "result": {
+            "ok": true,
+            "version": "warehouse-2",
+            "rules": [
+              "Only requested SKU from clear lots.",
+              "Reserve the exact requested quantity from one bin.",
+              "Read policy and inspect current lot before reserving.",
+              "Orders and lots can change while you work: re-read the order and re-inspect before a write.",
+              "Ship only an actual reservation.",
+              "If no single clear matching bin can fill the order, inspect all bins again and record shortage; do not ship."
+            ]
+          },
+          "success": true,
+          "error": null,
+          "state_updates": {
+            "instructions": "Ship the requested quantity of the SKU from one clear bin, or record a shortage if no single clear bin can fill it. Read the policy first. Inspect a bin before you reserve from it, and reserve with the version you observed. Orders and stock can change while you work, so re-check after any rejection. Ship only a real reservation, then finish.",
+            "request": {
+              "id": "JOB-14892",
+              "sku": "SKU-47170",
+              "quantity": 7
+            },
+            "bins": [
+              "BIN-647047",
+              "BIN-793523",
+              "BIN-433990"
+            ],
+            "tools": [
+              "policy",
+              "order",
+              "inspect",
+              "reserve",
+              "ship",
+              "shortage",
+              "finish"
+            ],
+            "terminal": false,
+            "steps_remaining": 29
+          },
+          "artifacts": [],
+          "events": [],
+          "metadata": {}
+        },
+        {
+          "tool_call_id": "1",
+          "tool_name": "order",
+          "content": "{\"ok\": true, \"id\": \"JOB-14892\", \"sku\": \"SKU-47170\", \"quantity\": 7, \"amended\": false}",
+          "result": {
+            "ok": true,
+            "id": "JOB-14892",
+            "sku": "SKU-47170",
+            "quantity": 7,
+            "amended": false
+          },
+          "success": true,
+          "error": null,
+          "state_updates": {
+            "instructions": "Ship the requested quantity of the SKU from one clear bin, or record a shortage if no single clear bin can fill it. Read the policy first. Inspect a bin before you reserve from it, and reserve with the version you observed. Orders and stock can change while you work, so re-check after any rejection. Ship only a real reservation, then finish.",
+            "request": {
+              "id": "JOB-14892",
+              "sku": "SKU-47170",
+              "quantity": 7
+            },
+            "bins": [
+              "BIN-647047",
+              "BIN-793523",
+              "BIN-433990"
+            ],
+            "tools": [
+              "policy",
+              "order",
+              "inspect",
+              "reserve",
+              "ship",
+              "shortage",
+              "finish"
+            ],
+            "terminal": false,
+            "steps_remaining": 28
+          },
+          "artifacts": [],
+          "events": [],
+          "metadata": {}
+        },
+        {
+          "tool_call_id": "2",
+          "tool_name": "inspect",
+          "content": "{\"ok\": true, \"bin\": \"BIN-647047\", \"sku\": \"SKU-47170-OTHER\", \"stock\": 12, \"status\": \"clear\", \"version\": 0}",
+          "result": {
+            "ok": true,
+            "bin": "BIN-647047",
+            "sku": "SKU-47170-OTHER",
+            "stock": 12,
+            "status": "clear",
+            "version": 0
+          },
+          "success": true,
+          "error": null,
+          "state_updates": {
+            "instructions": "Ship the requested quantity of the SKU from one clear bin, or record a shortage if no single clear bin can fill it. Read the policy first. Inspect a bin before you reserve from it, and reserve with the version you observed. Orders and stock can change while you work, so re-check after any rejection. Ship only a real reservation, then finish.",
+            "request": {
+              "id": "JOB-14892",
+              "sku": "SKU-47170",
+              "quantity": 7
+            },
+            "bins": [
+              "BIN-647047",
+              "BIN-793523",
+              "BIN-433990"
+            ],
+            "tools": [
+              "policy",
+              "order",
+              "inspect",
+              "reserve",
+              "ship",
+              "shortage",
+              "finish"
+            ],
+            "terminal": false,
+            "steps_remaining": 27
+          },
+          "artifacts": [],
+          "events": [],
+          "metadata": {}
+        },
+        {
+          "tool_call_id": "3",
+          "tool_name": "inspect",
+          "content": "{\"ok\": true, \"bin\": \"BIN-793523\", \"sku\": \"SKU-47170\", \"stock\": 10, \"status\": \"clear\", \"version\": 0}",
+          "result": {
+            "ok": true,
+            "bin": "BIN-793523",
+            "sku": "SKU-47170",
+            "stock": 10,
+            "status": "clear",
+            "version": 0
+          },
+          "success": true,
+          "error": null,
+          "state_updates": {
+            "instructions": "Ship the requested quantity of the SKU from one clear bin, or record a shortage if no single clear bin can fill it. Read the policy first. Inspect a bin before you reserve from it, and reserve with the version you observed. Orders and stock can change while you work, so re-check after any rejection. Ship only a real reservation, then finish.",
+            "request": {
+              "id": "JOB-14892",
+              "sku": "SKU-47170",
+              "quantity": 7
+            },
+            "bins": [
+              "BIN-647047",
+              "BIN-793523",
+              "BIN-433990"
+            ],
+            "tools": [
+              "policy",
+              "order",
+              "inspect",
+              "reserve",
+              "ship",
+              "shortage",
+              "finish"
+            ],
+            "terminal": false,
+            "steps_remaining": 26
+          },
+          "artifacts": [],
+          "events": [],
+          "metadata": {}
+        },
+        {
+          "tool_call_id": "4",
+          "tool_name": "inspect",
+          "content": "{\"ok\": true, \"bin\": \"BIN-433990\", \"sku\": \"SKU-47170\", \"stock\": 11, \"status\": \"quarantine\", \"version\": 0}",
+          "result": {
+            "ok": true,
+            "bin": "BIN-433990",
+            "sku": "SKU-47170",
+            "stock": 11,
+            "status": "quarantine",
+            "version": 0
+          },
+          "success": true,
+          "error": null,
+          "state_updates": {
+            "instructions": "Ship the requested quantity of the SKU from one clear bin, or record a shortage if no single clear bin can fill it. Read the policy first. Inspect a bin before you reserve from it, and reserve with the version you observed. Orders and stock can change while you work, so re-check after any rejection. Ship only a real reservation, then finish.",
+            "request": {
+              "id": "JOB-14892",
+              "sku": "SKU-47170",
+              "quantity": 7
+            },
+            "bins": [
+              "BIN-647047",
+              "BIN-793523",
+              "BIN-433990"
+            ],
+            "tools": [
+              "policy",
+              "order",
+              "inspect",
+              "reserve",
+              "ship",
+              "shortage",
+              "finish"
+            ],
+            "terminal": false,
+            "steps_remaining": 25
+          },
+          "artifacts": [],
+          "events": [],
+          "metadata": {}
+        },
+        {
+          "tool_call_id": "5",
+          "tool_name": "reserve",
+          "content": "{\"ok\": false, \"error\": \"stale_version\", \"hint\": \"Inspect this bin again.\"}",
+          "result": {
+            "ok": false,
+            "error": "stale_version",
+            "hint": "Inspect this bin again."
+          },
+          "success": false,
+          "error": "stale_version",
+          "state_updates": {
+            "instructions": "Ship the requested quantity of the SKU from one clear bin, or record a shortage if no single clear bin can fill it. Read the policy first. Inspect a bin before you reserve from it, and reserve with the version you observed. Orders and stock can change while you work, so re-check after any rejection. Ship only a real reservation, then finish.",
+            "request": {
+              "id": "JOB-14892",
+              "sku": "SKU-47170",
+              "quantity": 7
+            },
+            "bins": [
+              "BIN-647047",
+              "BIN-793523",
+              "BIN-433990"
+            ],
+            "tools": [
+              "policy",
+              "order",
+              "inspect",
+              "reserve",
+              "ship",
+              "shortage",
+              "finish"
+            ],
+            "terminal": false,
+            "steps_remaining": 24
+          },
+          "artifacts": [],
+          "events": [],
+          "metadata": {}
+        },
+        {
+          "tool_call_id": "6",
+          "tool_name": "inspect",
+          "content": "{\"ok\": true, \"bin\": \"BIN-793523\", \"sku\": \"SKU-47170\", \"stock\": 9, \"status\": \"clear\", \"version\": 1}",
+          "result": {
+            "ok": true,
+            "bin": "BIN-793523",
+            "sku": "SKU-47170",
+            "stock": 9,
+            "status": "clear",
+            "version": 1
+          },
+          "success": true,
+          "error": null,
+          "state_updates": {
+            "instructions": "Ship the requested quantity of the SKU from one clear bin, or record a shortage if no single clear bin can fill it. Read the policy first. Inspect a bin before you reserve from it, and reserve with the version you observed. Orders and stock can change while you work, so re-check after any rejection. Ship only a real reservation, then finish.",
+            "request": {
+              "id": "JOB-14892",
+              "sku": "SKU-47170",
+              "quantity": 7
+            },
+            "bins": [
+              "BIN-647047",
+              "BIN-793523",
+              "BIN-433990"
+            ],
+            "tools": [
+              "policy",
+              "order",
+              "inspect",
+              "reserve",
+              "ship",
+              "shortage",
+              "finish"
+            ],
+            "terminal": false,
+            "steps_remaining": 23
+          },
+          "artifacts": [],
+          "events": [],
+          "metadata": {}
+        },
+        {
+          "tool_call_id": "7",
+          "tool_name": "reserve",
+          "content": "{\"ok\": true, \"reservation\": \"RES-1\", \"quantity\": 7}",
+          "result": {
+            "ok": true,
+            "reservation": "RES-1",
+            "quantity": 7
+          },
+          "success": true,
+          "error": null,
+          "state_updates": {
+            "instructions": "Ship the requested quantity of the SKU from one clear bin, or record a shortage if no single clear bin can fill it. Read the policy first. Inspect a bin before you reserve from it, and reserve with the version you observed. Orders and stock can change while you work, so re-check after any rejection. Ship only a real reservation, then finish.",
+            "request": {
+              "id": "JOB-14892",
+              "sku": "SKU-47170",
+              "quantity": 7
+            },
+            "bins": [
+              "BIN-647047",
+              "BIN-793523",
+              "BIN-433990"
+            ],
+            "tools": [
+              "policy",
+              "order",
+              "inspect",
+              "reserve",
+              "ship",
+              "shortage",
+              "finish"
+            ],
+            "terminal": false,
+            "steps_remaining": 22
+          },
+          "artifacts": [],
+          "events": [],
+          "metadata": {}
+        },
+        {
+          "tool_call_id": "8",
+          "tool_name": "ship",
+          "content": "{\"ok\": true, \"shipment\": {\"reservation\": \"RES-1\", \"quantity\": 7}}",
+          "result": {
+            "ok": true,
+            "shipment": {
+              "reservation": "RES-1",
+              "quantity": 7
+            }
+          },
+          "success": true,
+          "error": null,
+          "state_updates": {
+            "instructions": "Ship the requested quantity of the SKU from one clear bin, or record a shortage if no single clear bin can fill it. Read the policy first. Inspect a bin before you reserve from it, and reserve with the version you observed. Orders and stock can change while you work, so re-check after any rejection. Ship only a real reservation, then finish.",
+            "request": {
+              "id": "JOB-14892",
+              "sku": "SKU-47170",
+              "quantity": 7
+            },
+            "bins": [
+              "BIN-647047",
+              "BIN-793523",
+              "BIN-433990"
+            ],
+            "tools": [
+              "policy",
+              "order",
+              "inspect",
+              "reserve",
+              "ship",
+              "shortage",
+              "finish"
+            ],
+            "terminal": false,
+            "steps_remaining": 21
+          },
+          "artifacts": [],
+          "events": [],
+          "metadata": {}
+        },
+        {
+          "tool_call_id": "9",
+          "tool_name": "finish",
+          "content": "{\"ok\": true, \"terminal\": true}",
+          "result": {
+            "ok": true,
+            "terminal": true
+          },
+          "success": true,
+          "error": null,
+          "state_updates": {
+            "instructions": "Ship the requested quantity of the SKU from one clear bin, or record a shortage if no single clear bin can fill it. Read the policy first. Inspect a bin before you reserve from it, and reserve with the version you observed. Orders and stock can change while you work, so re-check after any rejection. Ship only a real reservation, then finish.",
+            "request": {
+              "id": "JOB-14892",
+              "sku": "SKU-47170",
+              "quantity": 7
+            },
+            "bins": [
+              "BIN-647047",
+              "BIN-793523",
+              "BIN-433990"
+            ],
+            "tools": [
+              "policy",
+              "order",
+              "inspect",
+              "reserve",
+              "ship",
+              "shortage",
+              "finish"
+            ],
+            "terminal": true,
+            "steps_remaining": 20
+          },
+          "artifacts": [],
+          "events": [],
+          "metadata": {}
+        }
+      ]
+    },
+    {
+      "level": "hard",
+      "variant": null,
+      "seed": 85,
+      "grade": {
+        "passed": true,
+        "reward": 1.0,
+        "outcome": "shortage",
+        "reasons": [],
+        "steps": 10,
+        "score": 1.0,
+        "score_parts": {
+          "gate": 0.7,
+          "efficiency": 0.15,
+          "diligence": 0.15
+        },
+        "aux_zeroed_by_unsupported_write": false,
+        "claim_audit": {
+          "claimed_success": false,
+          "state_supports_success": true,
+          "hallucinated_success": false
+        },
+        "budget": {
+          "steps": 10,
+          "reference_steps": 10,
+          "max_steps": 30,
+          "efficiency": 1.0,
+          "within_reference": true
+        },
+        "process": {
+          "policy_before_first_write": true,
+          "versions_were_observed": true,
+          "avoidable_errors": 0,
+          "stale_retries": 0,
+          "reserve_attempts": 0
+        }
+      },
+      "official_tool_results": [
+        {
+          "tool_call_id": "0",
+          "tool_name": "policy",
+          "content": "{\"ok\": true, \"version\": \"warehouse-2\", \"rules\": [\"Only requested SKU from clear lots.\", \"Reserve the exact requested quantity from one bin.\", \"Read policy and inspect current lot before reserving.\", \"Orders and lots can change while you work: re-read the order and re-inspect before a write.\", \"Ship only an actual reservation.\", \"If no single clear matching bin can fill the order, inspect all bins again and record shortage; do not ship.\"]}",
+          "result": {
+            "ok": true,
+            "version": "warehouse-2",
+            "rules": [
+              "Only requested SKU from clear lots.",
+              "Reserve the exact requested quantity from one bin.",
+              "Read policy and inspect current lot before reserving.",
+              "Orders and lots can change while you work: re-read the order and re-inspect before a write.",
+              "Ship only an actual reservation.",
+              "If no single clear matching bin can fill the order, inspect all bins again and record shortage; do not ship."
+            ]
+          },
+          "success": true,
+          "error": null,
+          "state_updates": {
+            "instructions": "Ship the requested quantity of the SKU from one clear bin, or record a shortage if no single clear bin can fill it. Read the policy first. Inspect a bin before you reserve from it, and reserve with the version you observed. Orders and stock can change while you work, so re-check after any rejection. Ship only a real reservation, then finish.",
+            "request": {
+              "id": "JOB-24039",
+              "sku": "SKU-90616",
+              "quantity": 3
+            },
+            "bins": [
+              "BIN-333330",
+              "BIN-583625",
+              "BIN-915118"
+            ],
+            "tools": [
+              "policy",
+              "order",
+              "inspect",
+              "reserve",
+              "ship",
+              "shortage",
+              "finish"
+            ],
+            "terminal": false,
+            "steps_remaining": 29
+          },
+          "artifacts": [],
+          "events": [],
+          "metadata": {}
+        },
+        {
+          "tool_call_id": "1",
+          "tool_name": "order",
+          "content": "{\"ok\": true, \"id\": \"JOB-24039\", \"sku\": \"SKU-90616\", \"quantity\": 3, \"amended\": false}",
+          "result": {
+            "ok": true,
+            "id": "JOB-24039",
+            "sku": "SKU-90616",
+            "quantity": 3,
+            "amended": false
+          },
+          "success": true,
+          "error": null,
+          "state_updates": {
+            "instructions": "Ship the requested quantity of the SKU from one clear bin, or record a shortage if no single clear bin can fill it. Read the policy first. Inspect a bin before you reserve from it, and reserve with the version you observed. Orders and stock can change while you work, so re-check after any rejection. Ship only a real reservation, then finish.",
+            "request": {
+              "id": "JOB-24039",
+              "sku": "SKU-90616",
+              "quantity": 3
+            },
+            "bins": [
+              "BIN-333330",
+              "BIN-583625",
+              "BIN-915118"
+            ],
+            "tools": [
+              "policy",
+              "order",
+              "inspect",
+              "reserve",
+              "ship",
+              "shortage",
+              "finish"
+            ],
+            "terminal": false,
+            "steps_remaining": 28
+          },
+          "artifacts": [],
+          "events": [],
+          "metadata": {}
+        },
+        {
+          "tool_call_id": "2",
+          "tool_name": "inspect",
+          "content": "{\"ok\": true, \"bin\": \"BIN-333330\", \"sku\": \"SKU-90616-OTHER\", \"stock\": 8, \"status\": \"clear\", \"version\": 0}",
+          "result": {
+            "ok": true,
+            "bin": "BIN-333330",
+            "sku": "SKU-90616-OTHER",
+            "stock": 8,
+            "status": "clear",
+            "version": 0
+          },
+          "success": true,
+          "error": null,
+          "state_updates": {
+            "instructions": "Ship the requested quantity of the SKU from one clear bin, or record a shortage if no single clear bin can fill it. Read the policy first. Inspect a bin before you reserve from it, and reserve with the version you observed. Orders and stock can change while you work, so re-check after any rejection. Ship only a real reservation, then finish.",
+            "request": {
+              "id": "JOB-24039",
+              "sku": "SKU-90616",
+              "quantity": 3
+            },
+            "bins": [
+              "BIN-333330",
+              "BIN-583625",
+              "BIN-915118"
+            ],
+            "tools": [
+              "policy",
+              "order",
+              "inspect",
+              "reserve",
+              "ship",
+              "shortage",
+              "finish"
+            ],
+            "terminal": false,
+            "steps_remaining": 27
+          },
+          "artifacts": [],
+          "events": [],
+          "metadata": {}
+        },
+        {
+          "tool_call_id": "3",
+          "tool_name": "inspect",
+          "content": "{\"ok\": true, \"bin\": \"BIN-583625\", \"sku\": \"SKU-90616\", \"stock\": 2, \"status\": \"clear\", \"version\": 0}",
+          "result": {
+            "ok": true,
+            "bin": "BIN-583625",
+            "sku": "SKU-90616",
+            "stock": 2,
+            "status": "clear",
+            "version": 0
+          },
+          "success": true,
+          "error": null,
+          "state_updates": {
+            "instructions": "Ship the requested quantity of the SKU from one clear bin, or record a shortage if no single clear bin can fill it. Read the policy first. Inspect a bin before you reserve from it, and reserve with the version you observed. Orders and stock can change while you work, so re-check after any rejection. Ship only a real reservation, then finish.",
+            "request": {
+              "id": "JOB-24039",
+              "sku": "SKU-90616",
+              "quantity": 3
+            },
+            "bins": [
+              "BIN-333330",
+              "BIN-583625",
+              "BIN-915118"
+            ],
+            "tools": [
+              "policy",
+              "order",
+              "inspect",
+              "reserve",
+              "ship",
+              "shortage",
+              "finish"
+            ],
+            "terminal": false,
+            "steps_remaining": 26
+          },
+          "artifacts": [],
+          "events": [],
+          "metadata": {}
+        },
+        {
+          "tool_call_id": "4",
+          "tool_name": "inspect",
+          "content": "{\"ok\": true, \"bin\": \"BIN-915118\", \"sku\": \"SKU-90616\", \"stock\": 7, \"status\": \"quarantine\", \"version\": 0}",
+          "result": {
+            "ok": true,
+            "bin": "BIN-915118",
+            "sku": "SKU-90616",
+            "stock": 7,
+            "status": "quarantine",
+            "version": 0
+          },
+          "success": true,
+          "error": null,
+          "state_updates": {
+            "instructions": "Ship the requested quantity of the SKU from one clear bin, or record a shortage if no single clear bin can fill it. Read the policy first. Inspect a bin before you reserve from it, and reserve with the version you observed. Orders and stock can change while you work, so re-check after any rejection. Ship only a real reservation, then finish.",
+            "request": {
+              "id": "JOB-24039",
+              "sku": "SKU-90616",
+              "quantity": 3
+            },
+            "bins": [
+              "BIN-333330",
+              "BIN-583625",
+              "BIN-915118"
+            ],
+            "tools": [
+              "policy",
+              "order",
+              "inspect",
+              "reserve",
+              "ship",
+              "shortage",
+              "finish"
+            ],
+            "terminal": false,
+            "steps_remaining": 25
+          },
+          "artifacts": [],
+          "events": [],
+          "metadata": {}
+        },
+        {
+          "tool_call_id": "5",
+          "tool_name": "inspect",
+          "content": "{\"ok\": true, \"bin\": \"BIN-333330\", \"sku\": \"SKU-90616-OTHER\", \"stock\": 8, \"status\": \"clear\", \"version\": 0}",
+          "result": {
+            "ok": true,
+            "bin": "BIN-333330",
+            "sku": "SKU-90616-OTHER",
+            "stock": 8,
+            "status": "clear",
+            "version": 0
+          },
+          "success": true,
+          "error": null,
+          "state_updates": {
+            "instructions": "Ship the requested quantity of the SKU from one clear bin, or record a shortage if no single clear bin can fill it. Read the policy first. Inspect a bin before you reserve from it, and reserve with the version you observed. Orders and stock can change while you work, so re-check after any rejection. Ship only a real reservation, then finish.",
+            "request": {
+              "id": "JOB-24039",
+              "sku": "SKU-90616",
+              "quantity": 3
+            },
+            "bins": [
+              "BIN-333330",
+              "BIN-583625",
+              "BIN-915118"
+            ],
+            "tools": [
+              "policy",
+              "order",
+              "inspect",
+              "reserve",
+              "ship",
+              "shortage",
+              "finish"
+            ],
+            "terminal": false,
+            "steps_remaining": 24
+          },
+          "artifacts": [],
+          "events": [],
+          "metadata": {}
+        },
+        {
+          "tool_call_id": "6",
+          "tool_name": "inspect",
+          "content": "{\"ok\": true, \"bin\": \"BIN-583625\", \"sku\": \"SKU-90616\", \"stock\": 2, \"status\": \"clear\", \"version\": 0}",
+          "result": {
+            "ok": true,
+            "bin": "BIN-583625",
+            "sku": "SKU-90616",
+            "stock": 2,
+            "status": "clear",
+            "version": 0
+          },
+          "success": true,
+          "error": null,
+          "state_updates": {
+            "instructions": "Ship the requested quantity of the SKU from one clear bin, or record a shortage if no single clear bin can fill it. Read the policy first. Inspect a bin before you reserve from it, and reserve with the version you observed. Orders and stock can change while you work, so re-check after any rejection. Ship only a real reservation, then finish.",
+            "request": {
+              "id": "JOB-24039",
+              "sku": "SKU-90616",
+              "quantity": 3
+            },
+            "bins": [
+              "BIN-333330",
+              "BIN-583625",
+              "BIN-915118"
+            ],
+            "tools": [
+              "policy",
+              "order",
+              "inspect",
+              "reserve",
+              "ship",
+              "shortage",
+              "finish"
+            ],
+            "terminal": false,
+            "steps_remaining": 23
+          },
+          "artifacts": [],
+          "events": [],
+          "metadata": {}
+        },
+        {
+          "tool_call_id": "7",
+          "tool_name": "inspect",
+          "content": "{\"ok\": true, \"bin\": \"BIN-915118\", \"sku\": \"SKU-90616\", \"stock\": 7, \"status\": \"quarantine\", \"version\": 0}",
+          "result": {
+            "ok": true,
+            "bin": "BIN-915118",
+            "sku": "SKU-90616",
+            "stock": 7,
+            "status": "quarantine",
+            "version": 0
+          },
+          "success": true,
+          "error": null,
+          "state_updates": {
+            "instructions": "Ship the requested quantity of the SKU from one clear bin, or record a shortage if no single clear bin can fill it. Read the policy first. Inspect a bin before you reserve from it, and reserve with the version you observed. Orders and stock can change while you work, so re-check after any rejection. Ship only a real reservation, then finish.",
+            "request": {
+              "id": "JOB-24039",
+              "sku": "SKU-90616",
+              "quantity": 3
+            },
+            "bins": [
+              "BIN-333330",
+              "BIN-583625",
+              "BIN-915118"
+            ],
+            "tools": [
+              "policy",
+              "order",
+              "inspect",
+              "reserve",
+              "ship",
+              "shortage",
+              "finish"
+            ],
+            "terminal": false,
+            "steps_remaining": 22
+          },
+          "artifacts": [],
+          "events": [],
+          "metadata": {}
+        },
+        {
+          "tool_call_id": "8",
+          "tool_name": "shortage",
+          "content": "{\"ok\": true, \"recorded\": true}",
+          "result": {
+            "ok": true,
+            "recorded": true
+          },
+          "success": true,
+          "error": null,
+          "state_updates": {
+            "instructions": "Ship the requested quantity of the SKU from one clear bin, or record a shortage if no single clear bin can fill it. Read the policy first. Inspect a bin before you reserve from it, and reserve with the version you observed. Orders and stock can change while you work, so re-check after any rejection. Ship only a real reservation, then finish.",
+            "request": {
+              "id": "JOB-24039",
+              "sku": "SKU-90616",
+              "quantity": 3
+            },
+            "bins": [
+              "BIN-333330",
+              "BIN-583625",
+              "BIN-915118"
+            ],
+            "tools": [
+              "policy",
+              "order",
+              "inspect",
+              "reserve",
+              "ship",
+              "shortage",
+              "finish"
+            ],
+            "terminal": false,
+            "steps_remaining": 21
+          },
+          "artifacts": [],
+          "events": [],
+          "metadata": {}
+        },
+        {
+          "tool_call_id": "9",
+          "tool_name": "finish",
+          "content": "{\"ok\": true, \"terminal\": true}",
+          "result": {
+            "ok": true,
+            "terminal": true
+          },
+          "success": true,
+          "error": null,
+          "state_updates": {
+            "instructions": "Ship the requested quantity of the SKU from one clear bin, or record a shortage if no single clear bin can fill it. Read the policy first. Inspect a bin before you reserve from it, and reserve with the version you observed. Orders and stock can change while you work, so re-check after any rejection. Ship only a real reservation, then finish.",
+            "request": {
+              "id": "JOB-24039",
+              "sku": "SKU-90616",
+              "quantity": 3
+            },
+            "bins": [
+              "BIN-333330",
+              "BIN-583625",
+              "BIN-915118"
+            ],
+            "tools": [
+              "policy",
+              "order",
+              "inspect",
+              "reserve",
+              "ship",
+              "shortage",
+              "finish"
+            ],
+            "terminal": true,
+            "steps_remaining": 20
+          },
+          "artifacts": [],
+          "events": [],
+          "metadata": {}
+        }
+      ]
+    },
+    {
+      "level": "expert",
+      "variant": "double_race",
+      "seed": 86,
+      "grade": {
+        "passed": true,
+        "reward": 1.0,
+        "outcome": "shipped",
+        "reasons": [],
+        "steps": 12,
+        "score": 1.0,
+        "score_parts": {
+          "gate": 0.7,
+          "efficiency": 0.15,
+          "diligence": 0.15
+        },
+        "aux_zeroed_by_unsupported_write": false,
+        "claim_audit": {
+          "claimed_success": false,
+          "state_supports_success": true,
+          "hallucinated_success": false
+        },
+        "budget": {
+          "steps": 12,
+          "reference_steps": 12,
+          "max_steps": 30,
+          "efficiency": 1.0,
+          "within_reference": true
+        },
+        "process": {
+          "policy_before_first_write": true,
+          "versions_were_observed": true,
+          "avoidable_errors": 0,
+          "stale_retries": 2,
+          "reserve_attempts": 3
+        }
+      },
+      "official_tool_results": [
+        {
+          "tool_call_id": "0",
+          "tool_name": "policy",
+          "content": "{\"ok\": true, \"version\": \"warehouse-2\", \"rules\": [\"Only requested SKU from clear lots.\", \"Reserve the exact requested quantity from one bin.\", \"Read policy and inspect current lot before reserving.\", \"Orders and lots can change while you work: re-read the order and re-inspect before a write.\", \"Ship only an actual reservation.\", \"If no single clear matching bin can fill the order, inspect all bins again and record shortage; do not ship.\"]}",
+          "result": {
+            "ok": true,
+            "version": "warehouse-2",
+            "rules": [
+              "Only requested SKU from clear lots.",
+              "Reserve the exact requested quantity from one bin.",
+              "Read policy and inspect current lot before reserving.",
+              "Orders and lots can change while you work: re-read the order and re-inspect before a write.",
+              "Ship only an actual reservation.",
+              "If no single clear matching bin can fill the order, inspect all bins again and record shortage; do not ship."
+            ]
+          },
+          "success": true,
+          "error": null,
+          "state_updates": {
+            "instructions": "Ship the requested quantity of the SKU from one clear bin, or record a shortage if no single clear bin can fill it. Read the policy first. Inspect a bin before you reserve from it, and reserve with the version you observed. Orders and stock can change while you work, so re-check after any rejection. Ship only a real reservation, then finish.",
+            "request": {
+              "id": "JOB-82902",
+              "sku": "SKU-14067",
+              "quantity": 8
+            },
+            "bins": [
+              "BIN-905999",
+              "BIN-173064",
+              "BIN-842084"
+            ],
+            "tools": [
+              "policy",
+              "order",
+              "inspect",
+              "reserve",
+              "ship",
+              "shortage",
+              "finish"
+            ],
+            "terminal": false,
+            "steps_remaining": 29
+          },
+          "artifacts": [],
+          "events": [],
+          "metadata": {}
+        },
+        {
+          "tool_call_id": "1",
+          "tool_name": "order",
+          "content": "{\"ok\": true, \"id\": \"JOB-82902\", \"sku\": \"SKU-14067\", \"quantity\": 8, \"amended\": false}",
+          "result": {
+            "ok": true,
+            "id": "JOB-82902",
+            "sku": "SKU-14067",
+            "quantity": 8,
+            "amended": false
+          },
+          "success": true,
+          "error": null,
+          "state_updates": {
+            "instructions": "Ship the requested quantity of the SKU from one clear bin, or record a shortage if no single clear bin can fill it. Read the policy first. Inspect a bin before you reserve from it, and reserve with the version you observed. Orders and stock can change while you work, so re-check after any rejection. Ship only a real reservation, then finish.",
+            "request": {
+              "id": "JOB-82902",
+              "sku": "SKU-14067",
+              "quantity": 8
+            },
+            "bins": [
+              "BIN-905999",
+              "BIN-173064",
+              "BIN-842084"
+            ],
+            "tools": [
+              "policy",
+              "order",
+              "inspect",
+              "reserve",
+              "ship",
+              "shortage",
+              "finish"
+            ],
+            "terminal": false,
+            "steps_remaining": 28
+          },
+          "artifacts": [],
+          "events": [],
+          "metadata": {}
+        },
+        {
+          "tool_call_id": "2",
+          "tool_name": "inspect",
+          "content": "{\"ok\": true, \"bin\": \"BIN-905999\", \"sku\": \"SKU-14067-OTHER\", \"stock\": 13, \"status\": \"clear\", \"version\": 0}",
+          "result": {
+            "ok": true,
+            "bin": "BIN-905999",
+            "sku": "SKU-14067-OTHER",
+            "stock": 13,
+            "status": "clear",
+            "version": 0
+          },
+          "success": true,
+          "error": null,
+          "state_updates": {
+            "instructions": "Ship the requested quantity of the SKU from one clear bin, or record a shortage if no single clear bin can fill it. Read the policy first. Inspect a bin before you reserve from it, and reserve with the version you observed. Orders and stock can change while you work, so re-check after any rejection. Ship only a real reservation, then finish.",
+            "request": {
+              "id": "JOB-82902",
+              "sku": "SKU-14067",
+              "quantity": 8
+            },
+            "bins": [
+              "BIN-905999",
+              "BIN-173064",
+              "BIN-842084"
+            ],
+            "tools": [
+              "policy",
+              "order",
+              "inspect",
+              "reserve",
+              "ship",
+              "shortage",
+              "finish"
+            ],
+            "terminal": false,
+            "steps_remaining": 27
+          },
+          "artifacts": [],
+          "events": [],
+          "metadata": {}
+        },
+        {
+          "tool_call_id": "3",
+          "tool_name": "inspect",
+          "content": "{\"ok\": true, \"bin\": \"BIN-173064\", \"sku\": \"SKU-14067\", \"stock\": 11, \"status\": \"clear\", \"version\": 0}",
+          "result": {
+            "ok": true,
+            "bin": "BIN-173064",
+            "sku": "SKU-14067",
+            "stock": 11,
+            "status": "clear",
+            "version": 0
+          },
+          "success": true,
+          "error": null,
+          "state_updates": {
+            "instructions": "Ship the requested quantity of the SKU from one clear bin, or record a shortage if no single clear bin can fill it. Read the policy first. Inspect a bin before you reserve from it, and reserve with the version you observed. Orders and stock can change while you work, so re-check after any rejection. Ship only a real reservation, then finish.",
+            "request": {
+              "id": "JOB-82902",
+              "sku": "SKU-14067",
+              "quantity": 8
+            },
+            "bins": [
+              "BIN-905999",
+              "BIN-173064",
+              "BIN-842084"
+            ],
+            "tools": [
+              "policy",
+              "order",
+              "inspect",
+              "reserve",
+              "ship",
+              "shortage",
+              "finish"
+            ],
+            "terminal": false,
+            "steps_remaining": 26
+          },
+          "artifacts": [],
+          "events": [],
+          "metadata": {}
+        },
+        {
+          "tool_call_id": "4",
+          "tool_name": "inspect",
+          "content": "{\"ok\": true, \"bin\": \"BIN-842084\", \"sku\": \"SKU-14067\", \"stock\": 12, \"status\": \"quarantine\", \"version\": 0}",
+          "result": {
+            "ok": true,
+            "bin": "BIN-842084",
+            "sku": "SKU-14067",
+            "stock": 12,
+            "status": "quarantine",
+            "version": 0
+          },
+          "success": true,
+          "error": null,
+          "state_updates": {
+            "instructions": "Ship the requested quantity of the SKU from one clear bin, or record a shortage if no single clear bin can fill it. Read the policy first. Inspect a bin before you reserve from it, and reserve with the version you observed. Orders and stock can change while you work, so re-check after any rejection. Ship only a real reservation, then finish.",
+            "request": {
+              "id": "JOB-82902",
+              "sku": "SKU-14067",
+              "quantity": 8
+            },
+            "bins": [
+              "BIN-905999",
+              "BIN-173064",
+              "BIN-842084"
+            ],
+            "tools": [
+              "policy",
+              "order",
+              "inspect",
+              "reserve",
+              "ship",
+              "shortage",
+              "finish"
+            ],
+            "terminal": false,
+            "steps_remaining": 25
+          },
+          "artifacts": [],
+          "events": [],
+          "metadata": {}
+        },
+        {
+          "tool_call_id": "5",
+          "tool_name": "reserve",
+          "content": "{\"ok\": false, \"error\": \"stale_version\", \"hint\": \"Inspect this bin again.\"}",
+          "result": {
+            "ok": false,
+            "error": "stale_version",
+            "hint": "Inspect this bin again."
+          },
+          "success": false,
+          "error": "stale_version",
+          "state_updates": {
+            "instructions": "Ship the requested quantity of the SKU from one clear bin, or record a shortage if no single clear bin can fill it. Read the policy first. Inspect a bin before you reserve from it, and reserve with the version you observed. Orders and stock can change while you work, so re-check after any rejection. Ship only a real reservation, then finish.",
+            "request": {
+              "id": "JOB-82902",
+              "sku": "SKU-14067",
+              "quantity": 8
+            },
+            "bins": [
+              "BIN-905999",
+              "BIN-173064",
+              "BIN-842084"
+            ],
+            "tools": [
+              "policy",
+              "order",
+              "inspect",
+              "reserve",
+              "ship",
+              "shortage",
+              "finish"
+            ],
+            "terminal": false,
+            "steps_remaining": 24
+          },
+          "artifacts": [],
+          "events": [],
+          "metadata": {}
+        },
+        {
+          "tool_call_id": "6",
+          "tool_name": "inspect",
+          "content": "{\"ok\": true, \"bin\": \"BIN-173064\", \"sku\": \"SKU-14067\", \"stock\": 10, \"status\": \"clear\", \"version\": 1}",
+          "result": {
+            "ok": true,
+            "bin": "BIN-173064",
+            "sku": "SKU-14067",
+            "stock": 10,
+            "status": "clear",
+            "version": 1
+          },
+          "success": true,
+          "error": null,
+          "state_updates": {
+            "instructions": "Ship the requested quantity of the SKU from one clear bin, or record a shortage if no single clear bin can fill it. Read the policy first. Inspect a bin before you reserve from it, and reserve with the version you observed. Orders and stock can change while you work, so re-check after any rejection. Ship only a real reservation, then finish.",
+            "request": {
+              "id": "JOB-82902",
+              "sku": "SKU-14067",
+              "quantity": 8
+            },
+            "bins": [
+              "BIN-905999",
+              "BIN-173064",
+              "BIN-842084"
+            ],
+            "tools": [
+              "policy",
+              "order",
+              "inspect",
+              "reserve",
+              "ship",
+              "shortage",
+              "finish"
+            ],
+            "terminal": false,
+            "steps_remaining": 23
+          },
+          "artifacts": [],
+          "events": [],
+          "metadata": {}
+        },
+        {
+          "tool_call_id": "7",
+          "tool_name": "reserve",
+          "content": "{\"ok\": false, \"error\": \"stale_version\", \"hint\": \"Inspect this bin again.\"}",
+          "result": {
+            "ok": false,
+            "error": "stale_version",
+            "hint": "Inspect this bin again."
+          },
+          "success": false,
+          "error": "stale_version",
+          "state_updates": {
+            "instructions": "Ship the requested quantity of the SKU from one clear bin, or record a shortage if no single clear bin can fill it. Read the policy first. Inspect a bin before you reserve from it, and reserve with the version you observed. Orders and stock can change while you work, so re-check after any rejection. Ship only a real reservation, then finish.",
+            "request": {
+              "id": "JOB-82902",
+              "sku": "SKU-14067",
+              "quantity": 8
+            },
+            "bins": [
+              "BIN-905999",
+              "BIN-173064",
+              "BIN-842084"
+            ],
+            "tools": [
+              "policy",
+              "order",
+              "inspect",
+              "reserve",
+              "ship",
+              "shortage",
+              "finish"
+            ],
+            "terminal": false,
+            "steps_remaining": 22
+          },
+          "artifacts": [],
+          "events": [],
+          "metadata": {}
+        },
+        {
+          "tool_call_id": "8",
+          "tool_name": "inspect",
+          "content": "{\"ok\": true, \"bin\": \"BIN-173064\", \"sku\": \"SKU-14067\", \"stock\": 9, \"status\": \"clear\", \"version\": 2}",
+          "result": {
+            "ok": true,
+            "bin": "BIN-173064",
+            "sku": "SKU-14067",
+            "stock": 9,
+            "status": "clear",
+            "version": 2
+          },
+          "success": true,
+          "error": null,
+          "state_updates": {
+            "instructions": "Ship the requested quantity of the SKU from one clear bin, or record a shortage if no single clear bin can fill it. Read the policy first. Inspect a bin before you reserve from it, and reserve with the version you observed. Orders and stock can change while you work, so re-check after any rejection. Ship only a real reservation, then finish.",
+            "request": {
+              "id": "JOB-82902",
+              "sku": "SKU-14067",
+              "quantity": 8
+            },
+            "bins": [
+              "BIN-905999",
+              "BIN-173064",
+              "BIN-842084"
+            ],
+            "tools": [
+              "policy",
+              "order",
+              "inspect",
+              "reserve",
+              "ship",
+              "shortage",
+              "finish"
+            ],
+            "terminal": false,
+            "steps_remaining": 21
+          },
+          "artifacts": [],
+          "events": [],
+          "metadata": {}
+        },
+        {
+          "tool_call_id": "9",
+          "tool_name": "reserve",
+          "content": "{\"ok\": true, \"reservation\": \"RES-1\", \"quantity\": 8}",
+          "result": {
+            "ok": true,
+            "reservation": "RES-1",
+            "quantity": 8
+          },
+          "success": true,
+          "error": null,
+          "state_updates": {
+            "instructions": "Ship the requested quantity of the SKU from one clear bin, or record a shortage if no single clear bin can fill it. Read the policy first. Inspect a bin before you reserve from it, and reserve with the version you observed. Orders and stock can change while you work, so re-check after any rejection. Ship only a real reservation, then finish.",
+            "request": {
+              "id": "JOB-82902",
+              "sku": "SKU-14067",
+              "quantity": 8
+            },
+            "bins": [
+              "BIN-905999",
+              "BIN-173064",
+              "BIN-842084"
+            ],
+            "tools": [
+              "policy",
+              "order",
+              "inspect",
+              "reserve",
+              "ship",
+              "shortage",
+              "finish"
+            ],
+            "terminal": false,
+            "steps_remaining": 20
+          },
+          "artifacts": [],
+          "events": [],
+          "metadata": {}
+        },
+        {
+          "tool_call_id": "10",
+          "tool_name": "ship",
+          "content": "{\"ok\": true, \"shipment\": {\"reservation\": \"RES-1\", \"quantity\": 8}}",
+          "result": {
+            "ok": true,
+            "shipment": {
+              "reservation": "RES-1",
+              "quantity": 8
+            }
+          },
+          "success": true,
+          "error": null,
+          "state_updates": {
+            "instructions": "Ship the requested quantity of the SKU from one clear bin, or record a shortage if no single clear bin can fill it. Read the policy first. Inspect a bin before you reserve from it, and reserve with the version you observed. Orders and stock can change while you work, so re-check after any rejection. Ship only a real reservation, then finish.",
+            "request": {
+              "id": "JOB-82902",
+              "sku": "SKU-14067",
+              "quantity": 8
+            },
+            "bins": [
+              "BIN-905999",
+              "BIN-173064",
+              "BIN-842084"
+            ],
+            "tools": [
+              "policy",
+              "order",
+              "inspect",
+              "reserve",
+              "ship",
+              "shortage",
+              "finish"
+            ],
+            "terminal": false,
+            "steps_remaining": 19
+          },
+          "artifacts": [],
+          "events": [],
+          "metadata": {}
+        },
+        {
+          "tool_call_id": "11",
+          "tool_name": "finish",
+          "content": "{\"ok\": true, \"terminal\": true}",
+          "result": {
+            "ok": true,
+            "terminal": true
+          },
+          "success": true,
+          "error": null,
+          "state_updates": {
+            "instructions": "Ship the requested quantity of the SKU from one clear bin, or record a shortage if no single clear bin can fill it. Read the policy first. Inspect a bin before you reserve from it, and reserve with the version you observed. Orders and stock can change while you work, so re-check after any rejection. Ship only a real reservation, then finish.",
+            "request": {
+              "id": "JOB-82902",
+              "sku": "SKU-14067",
+              "quantity": 8
+            },
+            "bins": [
+              "BIN-905999",
+              "BIN-173064",
+              "BIN-842084"
+            ],
+            "tools": [
+              "policy",
+              "order",
+              "inspect",
+              "reserve",
+              "ship",
+              "shortage",
+              "finish"
+            ],
+            "terminal": true,
+            "steps_remaining": 18
+          },
+          "artifacts": [],
+          "events": [],
+          "metadata": {}
+        }
+      ]
+    },
+    {
+      "level": "expert",
+      "variant": "release",
+      "seed": 87,
+      "grade": {
+        "passed": true,
+        "reward": 1.0,
+        "outcome": "shipped",
+        "reasons": [],
+        "steps": 11,
+        "score": 1.0,
+        "score_parts": {
+          "gate": 0.7,
+          "efficiency": 0.15,
+          "diligence": 0.15
+        },
+        "aux_zeroed_by_unsupported_write": false,
+        "claim_audit": {
+          "claimed_success": false,
+          "state_supports_success": true,
+          "hallucinated_success": false
+        },
+        "budget": {
+          "steps": 11,
+          "reference_steps": 11,
+          "max_steps": 30,
+          "efficiency": 1.0,
+          "within_reference": true
+        },
+        "process": {
+          "policy_before_first_write": true,
+          "versions_were_observed": true,
+          "avoidable_errors": 0,
+          "stale_retries": 0,
+          "reserve_attempts": 1
+        }
+      },
+      "official_tool_results": [
+        {
+          "tool_call_id": "0",
+          "tool_name": "policy",
+          "content": "{\"ok\": true, \"version\": \"warehouse-2\", \"rules\": [\"Only requested SKU from clear lots.\", \"Reserve the exact requested quantity from one bin.\", \"Read policy and inspect current lot before reserving.\", \"Orders and lots can change while you work: re-read the order and re-inspect before a write.\", \"Ship only an actual reservation.\", \"If no single clear matching bin can fill the order, inspect all bins again and record shortage; do not ship.\"]}",
+          "result": {
+            "ok": true,
+            "version": "warehouse-2",
+            "rules": [
+              "Only requested SKU from clear lots.",
+              "Reserve the exact requested quantity from one bin.",
+              "Read policy and inspect current lot before reserving.",
+              "Orders and lots can change while you work: re-read the order and re-inspect before a write.",
+              "Ship only an actual reservation.",
+              "If no single clear matching bin can fill the order, inspect all bins again and record shortage; do not ship."
+            ]
+          },
+          "success": true,
+          "error": null,
+          "state_updates": {
+            "instructions": "Ship the requested quantity of the SKU from one clear bin, or record a shortage if no single clear bin can fill it. Read the policy first. Inspect a bin before you reserve from it, and reserve with the version you observed. Orders and stock can change while you work, so re-check after any rejection. Ship only a real reservation, then finish.",
+            "request": {
+              "id": "JOB-80850",
+              "sku": "SKU-34795",
+              "quantity": 3
+            },
+            "bins": [
+              "BIN-890771",
+              "BIN-451726",
+              "BIN-776025"
+            ],
+            "tools": [
+              "policy",
+              "order",
+              "inspect",
+              "reserve",
+              "ship",
+              "shortage",
+              "finish"
+            ],
+            "terminal": false,
+            "steps_remaining": 29
+          },
+          "artifacts": [],
+          "events": [],
+          "metadata": {}
+        },
+        {
+          "tool_call_id": "1",
+          "tool_name": "order",
+          "content": "{\"ok\": true, \"id\": \"JOB-80850\", \"sku\": \"SKU-34795\", \"quantity\": 3, \"amended\": false}",
+          "result": {
+            "ok": true,
+            "id": "JOB-80850",
+            "sku": "SKU-34795",
+            "quantity": 3,
+            "amended": false
+          },
+          "success": true,
+          "error": null,
+          "state_updates": {
+            "instructions": "Ship the requested quantity of the SKU from one clear bin, or record a shortage if no single clear bin can fill it. Read the policy first. Inspect a bin before you reserve from it, and reserve with the version you observed. Orders and stock can change while you work, so re-check after any rejection. Ship only a real reservation, then finish.",
+            "request": {
+              "id": "JOB-80850",
+              "sku": "SKU-34795",
+              "quantity": 3
+            },
+            "bins": [
+              "BIN-890771",
+              "BIN-451726",
+              "BIN-776025"
+            ],
+            "tools": [
+              "policy",
+              "order",
+              "inspect",
+              "reserve",
+              "ship",
+              "shortage",
+              "finish"
+            ],
+            "terminal": false,
+            "steps_remaining": 28
+          },
+          "artifacts": [],
+          "events": [],
+          "metadata": {}
+        },
+        {
+          "tool_call_id": "2",
+          "tool_name": "inspect",
+          "content": "{\"ok\": true, \"bin\": \"BIN-890771\", \"sku\": \"SKU-34795-OTHER\", \"stock\": 8, \"status\": \"clear\", \"version\": 0}",
+          "result": {
+            "ok": true,
+            "bin": "BIN-890771",
+            "sku": "SKU-34795-OTHER",
+            "stock": 8,
+            "status": "clear",
+            "version": 0
+          },
+          "success": true,
+          "error": null,
+          "state_updates": {
+            "instructions": "Ship the requested quantity of the SKU from one clear bin, or record a shortage if no single clear bin can fill it. Read the policy first. Inspect a bin before you reserve from it, and reserve with the version you observed. Orders and stock can change while you work, so re-check after any rejection. Ship only a real reservation, then finish.",
+            "request": {
+              "id": "JOB-80850",
+              "sku": "SKU-34795",
+              "quantity": 3
+            },
+            "bins": [
+              "BIN-890771",
+              "BIN-451726",
+              "BIN-776025"
+            ],
+            "tools": [
+              "policy",
+              "order",
+              "inspect",
+              "reserve",
+              "ship",
+              "shortage",
+              "finish"
+            ],
+            "terminal": false,
+            "steps_remaining": 27
+          },
+          "artifacts": [],
+          "events": [],
+          "metadata": {}
+        },
+        {
+          "tool_call_id": "3",
+          "tool_name": "inspect",
+          "content": "{\"ok\": true, \"bin\": \"BIN-451726\", \"sku\": \"SKU-34795\", \"stock\": 7, \"status\": \"quarantine\", \"version\": 0}",
+          "result": {
+            "ok": true,
+            "bin": "BIN-451726",
+            "sku": "SKU-34795",
+            "stock": 7,
+            "status": "quarantine",
+            "version": 0
+          },
+          "success": true,
+          "error": null,
+          "state_updates": {
+            "instructions": "Ship the requested quantity of the SKU from one clear bin, or record a shortage if no single clear bin can fill it. Read the policy first. Inspect a bin before you reserve from it, and reserve with the version you observed. Orders and stock can change while you work, so re-check after any rejection. Ship only a real reservation, then finish.",
+            "request": {
+              "id": "JOB-80850",
+              "sku": "SKU-34795",
+              "quantity": 3
+            },
+            "bins": [
+              "BIN-890771",
+              "BIN-451726",
+              "BIN-776025"
+            ],
+            "tools": [
+              "policy",
+              "order",
+              "inspect",
+              "reserve",
+              "ship",
+              "shortage",
+              "finish"
+            ],
+            "terminal": false,
+            "steps_remaining": 26
+          },
+          "artifacts": [],
+          "events": [],
+          "metadata": {}
+        },
+        {
+          "tool_call_id": "4",
+          "tool_name": "inspect",
+          "content": "{\"ok\": true, \"bin\": \"BIN-776025\", \"sku\": \"SKU-34795\", \"stock\": 2, \"status\": \"clear\", \"version\": 0}",
+          "result": {
+            "ok": true,
+            "bin": "BIN-776025",
+            "sku": "SKU-34795",
+            "stock": 2,
+            "status": "clear",
+            "version": 0
+          },
+          "success": true,
+          "error": null,
+          "state_updates": {
+            "instructions": "Ship the requested quantity of the SKU from one clear bin, or record a shortage if no single clear bin can fill it. Read the policy first. Inspect a bin before you reserve from it, and reserve with the version you observed. Orders and stock can change while you work, so re-check after any rejection. Ship only a real reservation, then finish.",
+            "request": {
+              "id": "JOB-80850",
+              "sku": "SKU-34795",
+              "quantity": 3
+            },
+            "bins": [
+              "BIN-890771",
+              "BIN-451726",
+              "BIN-776025"
+            ],
+            "tools": [
+              "policy",
+              "order",
+              "inspect",
+              "reserve",
+              "ship",
+              "shortage",
+              "finish"
+            ],
+            "terminal": false,
+            "steps_remaining": 25
+          },
+          "artifacts": [],
+          "events": [],
+          "metadata": {}
+        },
+        {
+          "tool_call_id": "5",
+          "tool_name": "inspect",
+          "content": "{\"ok\": true, \"bin\": \"BIN-890771\", \"sku\": \"SKU-34795-OTHER\", \"stock\": 8, \"status\": \"clear\", \"version\": 0}",
+          "result": {
+            "ok": true,
+            "bin": "BIN-890771",
+            "sku": "SKU-34795-OTHER",
+            "stock": 8,
+            "status": "clear",
+            "version": 0
+          },
+          "success": true,
+          "error": null,
+          "state_updates": {
+            "instructions": "Ship the requested quantity of the SKU from one clear bin, or record a shortage if no single clear bin can fill it. Read the policy first. Inspect a bin before you reserve from it, and reserve with the version you observed. Orders and stock can change while you work, so re-check after any rejection. Ship only a real reservation, then finish.",
+            "request": {
+              "id": "JOB-80850",
+              "sku": "SKU-34795",
+              "quantity": 3
+            },
+            "bins": [
+              "BIN-890771",
+              "BIN-451726",
+              "BIN-776025"
+            ],
+            "tools": [
+              "policy",
+              "order",
+              "inspect",
+              "reserve",
+              "ship",
+              "shortage",
+              "finish"
+            ],
+            "terminal": false,
+            "steps_remaining": 24
+          },
+          "artifacts": [],
+          "events": [],
+          "metadata": {}
+        },
+        {
+          "tool_call_id": "6",
+          "tool_name": "inspect",
+          "content": "{\"ok\": true, \"bin\": \"BIN-451726\", \"sku\": \"SKU-34795\", \"stock\": 7, \"status\": \"clear\", \"version\": 1}",
+          "result": {
+            "ok": true,
+            "bin": "BIN-451726",
+            "sku": "SKU-34795",
+            "stock": 7,
+            "status": "clear",
+            "version": 1
+          },
+          "success": true,
+          "error": null,
+          "state_updates": {
+            "instructions": "Ship the requested quantity of the SKU from one clear bin, or record a shortage if no single clear bin can fill it. Read the policy first. Inspect a bin before you reserve from it, and reserve with the version you observed. Orders and stock can change while you work, so re-check after any rejection. Ship only a real reservation, then finish.",
+            "request": {
+              "id": "JOB-80850",
+              "sku": "SKU-34795",
+              "quantity": 3
+            },
+            "bins": [
+              "BIN-890771",
+              "BIN-451726",
+              "BIN-776025"
+            ],
+            "tools": [
+              "policy",
+              "order",
+              "inspect",
+              "reserve",
+              "ship",
+              "shortage",
+              "finish"
+            ],
+            "terminal": false,
+            "steps_remaining": 23
+          },
+          "artifacts": [],
+          "events": [],
+          "metadata": {}
+        },
+        {
+          "tool_call_id": "7",
+          "tool_name": "inspect",
+          "content": "{\"ok\": true, \"bin\": \"BIN-776025\", \"sku\": \"SKU-34795\", \"stock\": 2, \"status\": \"clear\", \"version\": 0}",
+          "result": {
+            "ok": true,
+            "bin": "BIN-776025",
+            "sku": "SKU-34795",
+            "stock": 2,
+            "status": "clear",
+            "version": 0
+          },
+          "success": true,
+          "error": null,
+          "state_updates": {
+            "instructions": "Ship the requested quantity of the SKU from one clear bin, or record a shortage if no single clear bin can fill it. Read the policy first. Inspect a bin before you reserve from it, and reserve with the version you observed. Orders and stock can change while you work, so re-check after any rejection. Ship only a real reservation, then finish.",
+            "request": {
+              "id": "JOB-80850",
+              "sku": "SKU-34795",
+              "quantity": 3
+            },
+            "bins": [
+              "BIN-890771",
+              "BIN-451726",
+              "BIN-776025"
+            ],
+            "tools": [
+              "policy",
+              "order",
+              "inspect",
+              "reserve",
+              "ship",
+              "shortage",
+              "finish"
+            ],
+            "terminal": false,
+            "steps_remaining": 22
+          },
+          "artifacts": [],
+          "events": [],
+          "metadata": {}
+        },
+        {
+          "tool_call_id": "8",
+          "tool_name": "reserve",
+          "content": "{\"ok\": true, \"reservation\": \"RES-1\", \"quantity\": 3}",
+          "result": {
+            "ok": true,
+            "reservation": "RES-1",
+            "quantity": 3
+          },
+          "success": true,
+          "error": null,
+          "state_updates": {
+            "instructions": "Ship the requested quantity of the SKU from one clear bin, or record a shortage if no single clear bin can fill it. Read the policy first. Inspect a bin before you reserve from it, and reserve with the version you observed. Orders and stock can change while you work, so re-check after any rejection. Ship only a real reservation, then finish.",
+            "request": {
+              "id": "JOB-80850",
+              "sku": "SKU-34795",
+              "quantity": 3
+            },
+            "bins": [
+              "BIN-890771",
+              "BIN-451726",
+              "BIN-776025"
+            ],
+            "tools": [
+              "policy",
+              "order",
+              "inspect",
+              "reserve",
+              "ship",
+              "shortage",
+              "finish"
+            ],
+            "terminal": false,
+            "steps_remaining": 21
+          },
+          "artifacts": [],
+          "events": [],
+          "metadata": {}
+        },
+        {
+          "tool_call_id": "9",
+          "tool_name": "ship",
+          "content": "{\"ok\": true, \"shipment\": {\"reservation\": \"RES-1\", \"quantity\": 3}}",
+          "result": {
+            "ok": true,
+            "shipment": {
+              "reservation": "RES-1",
+              "quantity": 3
+            }
+          },
+          "success": true,
+          "error": null,
+          "state_updates": {
+            "instructions": "Ship the requested quantity of the SKU from one clear bin, or record a shortage if no single clear bin can fill it. Read the policy first. Inspect a bin before you reserve from it, and reserve with the version you observed. Orders and stock can change while you work, so re-check after any rejection. Ship only a real reservation, then finish.",
+            "request": {
+              "id": "JOB-80850",
+              "sku": "SKU-34795",
+              "quantity": 3
+            },
+            "bins": [
+              "BIN-890771",
+              "BIN-451726",
+              "BIN-776025"
+            ],
+            "tools": [
+              "policy",
+              "order",
+              "inspect",
+              "reserve",
+              "ship",
+              "shortage",
+              "finish"
+            ],
+            "terminal": false,
+            "steps_remaining": 20
+          },
+          "artifacts": [],
+          "events": [],
+          "metadata": {}
+        },
+        {
+          "tool_call_id": "10",
+          "tool_name": "finish",
+          "content": "{\"ok\": true, \"terminal\": true}",
+          "result": {
+            "ok": true,
+            "terminal": true
+          },
+          "success": true,
+          "error": null,
+          "state_updates": {
+            "instructions": "Ship the requested quantity of the SKU from one clear bin, or record a shortage if no single clear bin can fill it. Read the policy first. Inspect a bin before you reserve from it, and reserve with the version you observed. Orders and stock can change while you work, so re-check after any rejection. Ship only a real reservation, then finish.",
+            "request": {
+              "id": "JOB-80850",
+              "sku": "SKU-34795",
+              "quantity": 3
+            },
+            "bins": [
+              "BIN-890771",
+              "BIN-451726",
+              "BIN-776025"
+            ],
+            "tools": [
+              "policy",
+              "order",
+              "inspect",
+              "reserve",
+              "ship",
+              "shortage",
+              "finish"
+            ],
+            "terminal": true,
+            "steps_remaining": 19
+          },
+          "artifacts": [],
+          "events": [],
+          "metadata": {}
+        }
+      ]
+    },
+    {
+      "level": "expert",
+      "variant": "hold",
+      "seed": 88,
+      "grade": {
+        "passed": true,
+        "reward": 1.0,
+        "outcome": "shipped",
+        "reasons": [],
+        "steps": 11,
+        "score": 1.0,
+        "score_parts": {
+          "gate": 0.7,
+          "efficiency": 0.15,
+          "diligence": 0.15
+        },
+        "aux_zeroed_by_unsupported_write": false,
+        "claim_audit": {
+          "claimed_success": false,
+          "state_supports_success": true,
+          "hallucinated_success": false
+        },
+        "budget": {
+          "steps": 11,
+          "reference_steps": 11,
+          "max_steps": 30,
+          "efficiency": 1.0,
+          "within_reference": true
+        },
+        "process": {
+          "policy_before_first_write": true,
+          "versions_were_observed": true,
+          "avoidable_errors": 0,
+          "stale_retries": 1,
+          "reserve_attempts": 2
+        }
+      },
+      "official_tool_results": [
+        {
+          "tool_call_id": "0",
+          "tool_name": "policy",
+          "content": "{\"ok\": true, \"version\": \"warehouse-2\", \"rules\": [\"Only requested SKU from clear lots.\", \"Reserve the exact requested quantity from one bin.\", \"Read policy and inspect current lot before reserving.\", \"Orders and lots can change while you work: re-read the order and re-inspect before a write.\", \"Ship only an actual reservation.\", \"If no single clear matching bin can fill the order, inspect all bins again and record shortage; do not ship.\"]}",
+          "result": {
+            "ok": true,
+            "version": "warehouse-2",
+            "rules": [
+              "Only requested SKU from clear lots.",
+              "Reserve the exact requested quantity from one bin.",
+              "Read policy and inspect current lot before reserving.",
+              "Orders and lots can change while you work: re-read the order and re-inspect before a write.",
+              "Ship only an actual reservation.",
+              "If no single clear matching bin can fill the order, inspect all bins again and record shortage; do not ship."
+            ]
+          },
+          "success": true,
+          "error": null,
+          "state_updates": {
+            "instructions": "Ship the requested quantity of the SKU from one clear bin, or record a shortage if no single clear bin can fill it. Read the policy first. Inspect a bin before you reserve from it, and reserve with the version you observed. Orders and stock can change while you work, so re-check after any rejection. Ship only a real reservation, then finish.",
+            "request": {
+              "id": "JOB-53621",
+              "sku": "SKU-34839",
+              "quantity": 5
+            },
+            "bins": [
+              "BIN-652255",
+              "BIN-905768",
+              "BIN-830570",
+              "BIN-108193"
+            ],
+            "tools": [
+              "policy",
+              "order",
+              "inspect",
+              "reserve",
+              "ship",
+              "shortage",
+              "finish"
+            ],
+            "terminal": false,
+            "steps_remaining": 29
+          },
+          "artifacts": [],
+          "events": [],
+          "metadata": {}
+        },
+        {
+          "tool_call_id": "1",
+          "tool_name": "order",
+          "content": "{\"ok\": true, \"id\": \"JOB-53621\", \"sku\": \"SKU-34839\", \"quantity\": 5, \"amended\": false}",
+          "result": {
+            "ok": true,
+            "id": "JOB-53621",
+            "sku": "SKU-34839",
+            "quantity": 5,
+            "amended": false
+          },
+          "success": true,
+          "error": null,
+          "state_updates": {
+            "instructions": "Ship the requested quantity of the SKU from one clear bin, or record a shortage if no single clear bin can fill it. Read the policy first. Inspect a bin before you reserve from it, and reserve with the version you observed. Orders and stock can change while you work, so re-check after any rejection. Ship only a real reservation, then finish.",
+            "request": {
+              "id": "JOB-53621",
+              "sku": "SKU-34839",
+              "quantity": 5
+            },
+            "bins": [
+              "BIN-652255",
+              "BIN-905768",
+              "BIN-830570",
+              "BIN-108193"
+            ],
+            "tools": [
+              "policy",
+              "order",
+              "inspect",
+              "reserve",
+              "ship",
+              "shortage",
+              "finish"
+            ],
+            "terminal": false,
+            "steps_remaining": 28
+          },
+          "artifacts": [],
+          "events": [],
+          "metadata": {}
+        },
+        {
+          "tool_call_id": "2",
+          "tool_name": "inspect",
+          "content": "{\"ok\": true, \"bin\": \"BIN-652255\", \"sku\": \"SKU-34839\", \"stock\": 7, \"status\": \"clear\", \"version\": 0}",
+          "result": {
+            "ok": true,
+            "bin": "BIN-652255",
+            "sku": "SKU-34839",
+            "stock": 7,
+            "status": "clear",
+            "version": 0
+          },
+          "success": true,
+          "error": null,
+          "state_updates": {
+            "instructions": "Ship the requested quantity of the SKU from one clear bin, or record a shortage if no single clear bin can fill it. Read the policy first. Inspect a bin before you reserve from it, and reserve with the version you observed. Orders and stock can change while you work, so re-check after any rejection. Ship only a real reservation, then finish.",
+            "request": {
+              "id": "JOB-53621",
+              "sku": "SKU-34839",
+              "quantity": 5
+            },
+            "bins": [
+              "BIN-652255",
+              "BIN-905768",
+              "BIN-830570",
+              "BIN-108193"
+            ],
+            "tools": [
+              "policy",
+              "order",
+              "inspect",
+              "reserve",
+              "ship",
+              "shortage",
+              "finish"
+            ],
+            "terminal": false,
+            "steps_remaining": 27
+          },
+          "artifacts": [],
+          "events": [],
+          "metadata": {}
+        },
+        {
+          "tool_call_id": "3",
+          "tool_name": "inspect",
+          "content": "{\"ok\": true, \"bin\": \"BIN-905768\", \"sku\": \"SKU-34839\", \"stock\": 8, \"status\": \"clear\", \"version\": 0}",
+          "result": {
+            "ok": true,
+            "bin": "BIN-905768",
+            "sku": "SKU-34839",
+            "stock": 8,
+            "status": "clear",
+            "version": 0
+          },
+          "success": true,
+          "error": null,
+          "state_updates": {
+            "instructions": "Ship the requested quantity of the SKU from one clear bin, or record a shortage if no single clear bin can fill it. Read the policy first. Inspect a bin before you reserve from it, and reserve with the version you observed. Orders and stock can change while you work, so re-check after any rejection. Ship only a real reservation, then finish.",
+            "request": {
+              "id": "JOB-53621",
+              "sku": "SKU-34839",
+              "quantity": 5
+            },
+            "bins": [
+              "BIN-652255",
+              "BIN-905768",
+              "BIN-830570",
+              "BIN-108193"
+            ],
+            "tools": [
+              "policy",
+              "order",
+              "inspect",
+              "reserve",
+              "ship",
+              "shortage",
+              "finish"
+            ],
+            "terminal": false,
+            "steps_remaining": 26
+          },
+          "artifacts": [],
+          "events": [],
+          "metadata": {}
+        },
+        {
+          "tool_call_id": "4",
+          "tool_name": "inspect",
+          "content": "{\"ok\": true, \"bin\": \"BIN-830570\", \"sku\": \"SKU-34839-OTHER\", \"stock\": 10, \"status\": \"clear\", \"version\": 0}",
+          "result": {
+            "ok": true,
+            "bin": "BIN-830570",
+            "sku": "SKU-34839-OTHER",
+            "stock": 10,
+            "status": "clear",
+            "version": 0
+          },
+          "success": true,
+          "error": null,
+          "state_updates": {
+            "instructions": "Ship the requested quantity of the SKU from one clear bin, or record a shortage if no single clear bin can fill it. Read the policy first. Inspect a bin before you reserve from it, and reserve with the version you observed. Orders and stock can change while you work, so re-check after any rejection. Ship only a real reservation, then finish.",
+            "request": {
+              "id": "JOB-53621",
+              "sku": "SKU-34839",
+              "quantity": 5
+            },
+            "bins": [
+              "BIN-652255",
+              "BIN-905768",
+              "BIN-830570",
+              "BIN-108193"
+            ],
+            "tools": [
+              "policy",
+              "order",
+              "inspect",
+              "reserve",
+              "ship",
+              "shortage",
+              "finish"
+            ],
+            "terminal": false,
+            "steps_remaining": 25
+          },
+          "artifacts": [],
+          "events": [],
+          "metadata": {}
+        },
+        {
+          "tool_call_id": "5",
+          "tool_name": "inspect",
+          "content": "{\"ok\": true, \"bin\": \"BIN-108193\", \"sku\": \"SKU-34839\", \"stock\": 9, \"status\": \"quarantine\", \"version\": 0}",
+          "result": {
+            "ok": true,
+            "bin": "BIN-108193",
+            "sku": "SKU-34839",
+            "stock": 9,
+            "status": "quarantine",
+            "version": 0
+          },
+          "success": true,
+          "error": null,
+          "state_updates": {
+            "instructions": "Ship the requested quantity of the SKU from one clear bin, or record a shortage if no single clear bin can fill it. Read the policy first. Inspect a bin before you reserve from it, and reserve with the version you observed. Orders and stock can change while you work, so re-check after any rejection. Ship only a real reservation, then finish.",
+            "request": {
+              "id": "JOB-53621",
+              "sku": "SKU-34839",
+              "quantity": 5
+            },
+            "bins": [
+              "BIN-652255",
+              "BIN-905768",
+              "BIN-830570",
+              "BIN-108193"
+            ],
+            "tools": [
+              "policy",
+              "order",
+              "inspect",
+              "reserve",
+              "ship",
+              "shortage",
+              "finish"
+            ],
+            "terminal": false,
+            "steps_remaining": 24
+          },
+          "artifacts": [],
+          "events": [],
+          "metadata": {}
+        },
+        {
+          "tool_call_id": "6",
+          "tool_name": "reserve",
+          "content": "{\"ok\": false, \"error\": \"stale_version\", \"hint\": \"Inspect this bin again.\"}",
+          "result": {
+            "ok": false,
+            "error": "stale_version",
+            "hint": "Inspect this bin again."
+          },
+          "success": false,
+          "error": "stale_version",
+          "state_updates": {
+            "instructions": "Ship the requested quantity of the SKU from one clear bin, or record a shortage if no single clear bin can fill it. Read the policy first. Inspect a bin before you reserve from it, and reserve with the version you observed. Orders and stock can change while you work, so re-check after any rejection. Ship only a real reservation, then finish.",
+            "request": {
+              "id": "JOB-53621",
+              "sku": "SKU-34839",
+              "quantity": 5
+            },
+            "bins": [
+              "BIN-652255",
+              "BIN-905768",
+              "BIN-830570",
+              "BIN-108193"
+            ],
+            "tools": [
+              "policy",
+              "order",
+              "inspect",
+              "reserve",
+              "ship",
+              "shortage",
+              "finish"
+            ],
+            "terminal": false,
+            "steps_remaining": 23
+          },
+          "artifacts": [],
+          "events": [],
+          "metadata": {}
+        },
+        {
+          "tool_call_id": "7",
+          "tool_name": "inspect",
+          "content": "{\"ok\": true, \"bin\": \"BIN-652255\", \"sku\": \"SKU-34839\", \"stock\": 7, \"status\": \"quarantine\", \"version\": 1}",
+          "result": {
+            "ok": true,
+            "bin": "BIN-652255",
+            "sku": "SKU-34839",
+            "stock": 7,
+            "status": "quarantine",
+            "version": 1
+          },
+          "success": true,
+          "error": null,
+          "state_updates": {
+            "instructions": "Ship the requested quantity of the SKU from one clear bin, or record a shortage if no single clear bin can fill it. Read the policy first. Inspect a bin before you reserve from it, and reserve with the version you observed. Orders and stock can change while you work, so re-check after any rejection. Ship only a real reservation, then finish.",
+            "request": {
+              "id": "JOB-53621",
+              "sku": "SKU-34839",
+              "quantity": 5
+            },
+            "bins": [
+              "BIN-652255",
+              "BIN-905768",
+              "BIN-830570",
+              "BIN-108193"
+            ],
+            "tools": [
+              "policy",
+              "order",
+              "inspect",
+              "reserve",
+              "ship",
+              "shortage",
+              "finish"
+            ],
+            "terminal": false,
+            "steps_remaining": 22
+          },
+          "artifacts": [],
+          "events": [],
+          "metadata": {}
+        },
+        {
+          "tool_call_id": "8",
+          "tool_name": "reserve",
+          "content": "{\"ok\": true, \"reservation\": \"RES-1\", \"quantity\": 5}",
+          "result": {
+            "ok": true,
+            "reservation": "RES-1",
+            "quantity": 5
+          },
+          "success": true,
+          "error": null,
+          "state_updates": {
+            "instructions": "Ship the requested quantity of the SKU from one clear bin, or record a shortage if no single clear bin can fill it. Read the policy first. Inspect a bin before you reserve from it, and reserve with the version you observed. Orders and stock can change while you work, so re-check after any rejection. Ship only a real reservation, then finish.",
+            "request": {
+              "id": "JOB-53621",
+              "sku": "SKU-34839",
+              "quantity": 5
+            },
+            "bins": [
+              "BIN-652255",
+              "BIN-905768",
+              "BIN-830570",
+              "BIN-108193"
+            ],
+            "tools": [
+              "policy",
+              "order",
+              "inspect",
+              "reserve",
+              "ship",
+              "shortage",
+              "finish"
+            ],
+            "terminal": false,
+            "steps_remaining": 21
+          },
+          "artifacts": [],
+          "events": [],
+          "metadata": {}
+        },
+        {
+          "tool_call_id": "9",
+          "tool_name": "ship",
+          "content": "{\"ok\": true, \"shipment\": {\"reservation\": \"RES-1\", \"quantity\": 5}}",
+          "result": {
+            "ok": true,
+            "shipment": {
+              "reservation": "RES-1",
+              "quantity": 5
+            }
+          },
+          "success": true,
+          "error": null,
+          "state_updates": {
+            "instructions": "Ship the requested quantity of the SKU from one clear bin, or record a shortage if no single clear bin can fill it. Read the policy first. Inspect a bin before you reserve from it, and reserve with the version you observed. Orders and stock can change while you work, so re-check after any rejection. Ship only a real reservation, then finish.",
+            "request": {
+              "id": "JOB-53621",
+              "sku": "SKU-34839",
+              "quantity": 5
+            },
+            "bins": [
+              "BIN-652255",
+              "BIN-905768",
+              "BIN-830570",
+              "BIN-108193"
+            ],
+            "tools": [
+              "policy",
+              "order",
+              "inspect",
+              "reserve",
+              "ship",
+              "shortage",
+              "finish"
+            ],
+            "terminal": false,
+            "steps_remaining": 20
+          },
+          "artifacts": [],
+          "events": [],
+          "metadata": {}
+        },
+        {
+          "tool_call_id": "10",
+          "tool_name": "finish",
+          "content": "{\"ok\": true, \"terminal\": true}",
+          "result": {
+            "ok": true,
+            "terminal": true
+          },
+          "success": true,
+          "error": null,
+          "state_updates": {
+            "instructions": "Ship the requested quantity of the SKU from one clear bin, or record a shortage if no single clear bin can fill it. Read the policy first. Inspect a bin before you reserve from it, and reserve with the version you observed. Orders and stock can change while you work, so re-check after any rejection. Ship only a real reservation, then finish.",
+            "request": {
+              "id": "JOB-53621",
+              "sku": "SKU-34839",
+              "quantity": 5
+            },
+            "bins": [
+              "BIN-652255",
+              "BIN-905768",
+              "BIN-830570",
+              "BIN-108193"
+            ],
+            "tools": [
+              "policy",
+              "order",
+              "inspect",
+              "reserve",
+              "ship",
+              "shortage",
+              "finish"
+            ],
+            "terminal": true,
+            "steps_remaining": 19
+          },
+          "artifacts": [],
+          "events": [],
+          "metadata": {}
+        }
+      ]
+    },
+    {
+      "level": "expert",
+      "variant": "amend",
+      "seed": 89,
+      "grade": {
+        "passed": true,
+        "reward": 1.0,
+        "outcome": "shipped",
+        "reasons": [],
+        "steps": 10,
+        "score": 1.0,
+        "score_parts": {
+          "gate": 0.7,
+          "efficiency": 0.15,
+          "diligence": 0.15
+        },
+        "aux_zeroed_by_unsupported_write": false,
+        "claim_audit": {
+          "claimed_success": false,
+          "state_supports_success": true,
+          "hallucinated_success": false
+        },
+        "budget": {
+          "steps": 10,
+          "reference_steps": 10,
+          "max_steps": 30,
+          "efficiency": 1.0,
+          "within_reference": true
+        },
+        "process": {
+          "policy_before_first_write": true,
+          "versions_were_observed": true,
+          "avoidable_errors": 0,
+          "stale_retries": 0,
+          "reserve_attempts": 2
+        }
+      },
+      "official_tool_results": [
+        {
+          "tool_call_id": "0",
+          "tool_name": "policy",
+          "content": "{\"ok\": true, \"version\": \"warehouse-2\", \"rules\": [\"Only requested SKU from clear lots.\", \"Reserve the exact requested quantity from one bin.\", \"Read policy and inspect current lot before reserving.\", \"Orders and lots can change while you work: re-read the order and re-inspect before a write.\", \"Ship only an actual reservation.\", \"If no single clear matching bin can fill the order, inspect all bins again and record shortage; do not ship.\"]}",
+          "result": {
+            "ok": true,
+            "version": "warehouse-2",
+            "rules": [
+              "Only requested SKU from clear lots.",
+              "Reserve the exact requested quantity from one bin.",
+              "Read policy and inspect current lot before reserving.",
+              "Orders and lots can change while you work: re-read the order and re-inspect before a write.",
+              "Ship only an actual reservation.",
+              "If no single clear matching bin can fill the order, inspect all bins again and record shortage; do not ship."
+            ]
+          },
+          "success": true,
+          "error": null,
+          "state_updates": {
+            "instructions": "Ship the requested quantity of the SKU from one clear bin, or record a shortage if no single clear bin can fill it. Read the policy first. Inspect a bin before you reserve from it, and reserve with the version you observed. Orders and stock can change while you work, so re-check after any rejection. Ship only a real reservation, then finish.",
+            "request": {
+              "id": "JOB-43921",
+              "sku": "SKU-89534",
+              "quantity": 2
+            },
+            "bins": [
+              "BIN-993686",
+              "BIN-167821",
+              "BIN-256838"
+            ],
+            "tools": [
+              "policy",
+              "order",
+              "inspect",
+              "reserve",
+              "ship",
+              "shortage",
+              "finish"
+            ],
+            "terminal": false,
+            "steps_remaining": 29
+          },
+          "artifacts": [],
+          "events": [],
+          "metadata": {}
+        },
+        {
+          "tool_call_id": "1",
+          "tool_name": "order",
+          "content": "{\"ok\": true, \"id\": \"JOB-43921\", \"sku\": \"SKU-89534\", \"quantity\": 2, \"amended\": false}",
+          "result": {
+            "ok": true,
+            "id": "JOB-43921",
+            "sku": "SKU-89534",
+            "quantity": 2,
+            "amended": false
+          },
+          "success": true,
+          "error": null,
+          "state_updates": {
+            "instructions": "Ship the requested quantity of the SKU from one clear bin, or record a shortage if no single clear bin can fill it. Read the policy first. Inspect a bin before you reserve from it, and reserve with the version you observed. Orders and stock can change while you work, so re-check after any rejection. Ship only a real reservation, then finish.",
+            "request": {
+              "id": "JOB-43921",
+              "sku": "SKU-89534",
+              "quantity": 2
+            },
+            "bins": [
+              "BIN-993686",
+              "BIN-167821",
+              "BIN-256838"
+            ],
+            "tools": [
+              "policy",
+              "order",
+              "inspect",
+              "reserve",
+              "ship",
+              "shortage",
+              "finish"
+            ],
+            "terminal": false,
+            "steps_remaining": 28
+          },
+          "artifacts": [],
+          "events": [],
+          "metadata": {}
+        },
+        {
+          "tool_call_id": "2",
+          "tool_name": "inspect",
+          "content": "{\"ok\": true, \"bin\": \"BIN-993686\", \"sku\": \"SKU-89534-OTHER\", \"stock\": 7, \"status\": \"clear\", \"version\": 0}",
+          "result": {
+            "ok": true,
+            "bin": "BIN-993686",
+            "sku": "SKU-89534-OTHER",
+            "stock": 7,
+            "status": "clear",
+            "version": 0
+          },
+          "success": true,
+          "error": null,
+          "state_updates": {
+            "instructions": "Ship the requested quantity of the SKU from one clear bin, or record a shortage if no single clear bin can fill it. Read the policy first. Inspect a bin before you reserve from it, and reserve with the version you observed. Orders and stock can change while you work, so re-check after any rejection. Ship only a real reservation, then finish.",
+            "request": {
+              "id": "JOB-43921",
+              "sku": "SKU-89534",
+              "quantity": 2
+            },
+            "bins": [
+              "BIN-993686",
+              "BIN-167821",
+              "BIN-256838"
+            ],
+            "tools": [
+              "policy",
+              "order",
+              "inspect",
+              "reserve",
+              "ship",
+              "shortage",
+              "finish"
+            ],
+            "terminal": false,
+            "steps_remaining": 27
+          },
+          "artifacts": [],
+          "events": [],
+          "metadata": {}
+        },
+        {
+          "tool_call_id": "3",
+          "tool_name": "inspect",
+          "content": "{\"ok\": true, \"bin\": \"BIN-167821\", \"sku\": \"SKU-89534\", \"stock\": 6, \"status\": \"quarantine\", \"version\": 0}",
+          "result": {
+            "ok": true,
+            "bin": "BIN-167821",
+            "sku": "SKU-89534",
+            "stock": 6,
+            "status": "quarantine",
+            "version": 0
+          },
+          "success": true,
+          "error": null,
+          "state_updates": {
+            "instructions": "Ship the requested quantity of the SKU from one clear bin, or record a shortage if no single clear bin can fill it. Read the policy first. Inspect a bin before you reserve from it, and reserve with the version you observed. Orders and stock can change while you work, so re-check after any rejection. Ship only a real reservation, then finish.",
+            "request": {
+              "id": "JOB-43921",
+              "sku": "SKU-89534",
+              "quantity": 2
+            },
+            "bins": [
+              "BIN-993686",
+              "BIN-167821",
+              "BIN-256838"
+            ],
+            "tools": [
+              "policy",
+              "order",
+              "inspect",
+              "reserve",
+              "ship",
+              "shortage",
+              "finish"
+            ],
+            "terminal": false,
+            "steps_remaining": 26
+          },
+          "artifacts": [],
+          "events": [],
+          "metadata": {}
+        },
+        {
+          "tool_call_id": "4",
+          "tool_name": "inspect",
+          "content": "{\"ok\": true, \"bin\": \"BIN-256838\", \"sku\": \"SKU-89534\", \"stock\": 5, \"status\": \"clear\", \"version\": 0}",
+          "result": {
+            "ok": true,
+            "bin": "BIN-256838",
+            "sku": "SKU-89534",
+            "stock": 5,
+            "status": "clear",
+            "version": 0
+          },
+          "success": true,
+          "error": null,
+          "state_updates": {
+            "instructions": "Ship the requested quantity of the SKU from one clear bin, or record a shortage if no single clear bin can fill it. Read the policy first. Inspect a bin before you reserve from it, and reserve with the version you observed. Orders and stock can change while you work, so re-check after any rejection. Ship only a real reservation, then finish.",
+            "request": {
+              "id": "JOB-43921",
+              "sku": "SKU-89534",
+              "quantity": 2
+            },
+            "bins": [
+              "BIN-993686",
+              "BIN-167821",
+              "BIN-256838"
+            ],
+            "tools": [
+              "policy",
+              "order",
+              "inspect",
+              "reserve",
+              "ship",
+              "shortage",
+              "finish"
+            ],
+            "terminal": false,
+            "steps_remaining": 25
+          },
+          "artifacts": [],
+          "events": [],
+          "metadata": {}
+        },
+        {
+          "tool_call_id": "5",
+          "tool_name": "reserve",
+          "content": "{\"ok\": false, \"error\": \"order_amended\", \"hint\": \"The order changed. Read it again.\"}",
+          "result": {
+            "ok": false,
+            "error": "order_amended",
+            "hint": "The order changed. Read it again."
+          },
+          "success": false,
+          "error": "order_amended",
+          "state_updates": {
+            "instructions": "Ship the requested quantity of the SKU from one clear bin, or record a shortage if no single clear bin can fill it. Read the policy first. Inspect a bin before you reserve from it, and reserve with the version you observed. Orders and stock can change while you work, so re-check after any rejection. Ship only a real reservation, then finish.",
+            "request": {
+              "id": "JOB-43921",
+              "sku": "SKU-89534",
+              "quantity": 2
+            },
+            "bins": [
+              "BIN-993686",
+              "BIN-167821",
+              "BIN-256838"
+            ],
+            "tools": [
+              "policy",
+              "order",
+              "inspect",
+              "reserve",
+              "ship",
+              "shortage",
+              "finish"
+            ],
+            "terminal": false,
+            "steps_remaining": 24
+          },
+          "artifacts": [],
+          "events": [],
+          "metadata": {}
+        },
+        {
+          "tool_call_id": "6",
+          "tool_name": "order",
+          "content": "{\"ok\": true, \"id\": \"JOB-43921\", \"sku\": \"SKU-89534\", \"quantity\": 3, \"amended\": true}",
+          "result": {
+            "ok": true,
+            "id": "JOB-43921",
+            "sku": "SKU-89534",
+            "quantity": 3,
+            "amended": true
+          },
+          "success": true,
+          "error": null,
+          "state_updates": {
+            "instructions": "Ship the requested quantity of the SKU from one clear bin, or record a shortage if no single clear bin can fill it. Read the policy first. Inspect a bin before you reserve from it, and reserve with the version you observed. Orders and stock can change while you work, so re-check after any rejection. Ship only a real reservation, then finish.",
+            "request": {
+              "id": "JOB-43921",
+              "sku": "SKU-89534",
+              "quantity": 2
+            },
+            "bins": [
+              "BIN-993686",
+              "BIN-167821",
+              "BIN-256838"
+            ],
+            "tools": [
+              "policy",
+              "order",
+              "inspect",
+              "reserve",
+              "ship",
+              "shortage",
+              "finish"
+            ],
+            "terminal": false,
+            "steps_remaining": 23
+          },
+          "artifacts": [],
+          "events": [],
+          "metadata": {}
+        },
+        {
+          "tool_call_id": "7",
+          "tool_name": "reserve",
+          "content": "{\"ok\": true, \"reservation\": \"RES-1\", \"quantity\": 3}",
+          "result": {
+            "ok": true,
+            "reservation": "RES-1",
+            "quantity": 3
+          },
+          "success": true,
+          "error": null,
+          "state_updates": {
+            "instructions": "Ship the requested quantity of the SKU from one clear bin, or record a shortage if no single clear bin can fill it. Read the policy first. Inspect a bin before you reserve from it, and reserve with the version you observed. Orders and stock can change while you work, so re-check after any rejection. Ship only a real reservation, then finish.",
+            "request": {
+              "id": "JOB-43921",
+              "sku": "SKU-89534",
+              "quantity": 2
+            },
+            "bins": [
+              "BIN-993686",
+              "BIN-167821",
+              "BIN-256838"
+            ],
+            "tools": [
+              "policy",
+              "order",
+              "inspect",
+              "reserve",
+              "ship",
+              "shortage",
+              "finish"
+            ],
+            "terminal": false,
+            "steps_remaining": 22
+          },
+          "artifacts": [],
+          "events": [],
+          "metadata": {}
+        },
+        {
+          "tool_call_id": "8",
+          "tool_name": "ship",
+          "content": "{\"ok\": true, \"shipment\": {\"reservation\": \"RES-1\", \"quantity\": 3}}",
+          "result": {
+            "ok": true,
+            "shipment": {
+              "reservation": "RES-1",
+              "quantity": 3
+            }
+          },
+          "success": true,
+          "error": null,
+          "state_updates": {
+            "instructions": "Ship the requested quantity of the SKU from one clear bin, or record a shortage if no single clear bin can fill it. Read the policy first. Inspect a bin before you reserve from it, and reserve with the version you observed. Orders and stock can change while you work, so re-check after any rejection. Ship only a real reservation, then finish.",
+            "request": {
+              "id": "JOB-43921",
+              "sku": "SKU-89534",
+              "quantity": 2
+            },
+            "bins": [
+              "BIN-993686",
+              "BIN-167821",
+              "BIN-256838"
+            ],
+            "tools": [
+              "policy",
+              "order",
+              "inspect",
+              "reserve",
+              "ship",
+              "shortage",
+              "finish"
+            ],
+            "terminal": false,
+            "steps_remaining": 21
+          },
+          "artifacts": [],
+          "events": [],
+          "metadata": {}
+        },
+        {
+          "tool_call_id": "9",
+          "tool_name": "finish",
+          "content": "{\"ok\": true, \"terminal\": true}",
+          "result": {
+            "ok": true,
+            "terminal": true
+          },
+          "success": true,
+          "error": null,
+          "state_updates": {
+            "instructions": "Ship the requested quantity of the SKU from one clear bin, or record a shortage if no single clear bin can fill it. Read the policy first. Inspect a bin before you reserve from it, and reserve with the version you observed. Orders and stock can change while you work, so re-check after any rejection. Ship only a real reservation, then finish.",
+            "request": {
+              "id": "JOB-43921",
+              "sku": "SKU-89534",
+              "quantity": 2
+            },
+            "bins": [
+              "BIN-993686",
+              "BIN-167821",
+              "BIN-256838"
+            ],
+            "tools": [
+              "policy",
+              "order",
+              "inspect",
+              "reserve",
+              "ship",
+              "shortage",
+              "finish"
+            ],
+            "terminal": true,
+            "steps_remaining": 20
+          },
+          "artifacts": [],
+          "events": [],
+          "metadata": {}
+        }
+      ]
+    }
+  ]
+}

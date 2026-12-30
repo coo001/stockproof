@@ -1,0 +1,234 @@
+{
+  "kind": "stockproof.episode.v2",
+  "synthetic": true,
+  "agent_kind": "scripted_control",
+  "seed": 42,
+  "level": "medium",
+  "variant": null,
+  "task": {
+    "id": "JOB-13278",
+    "sku": "SKU-24592",
+    "quantity": 7
+  },
+  "trace": [
+    {
+      "step": 1,
+      "tool": "policy",
+      "arguments": {},
+      "result": {
+        "ok": true,
+        "version": "warehouse-2",
+        "rules": [
+          "Only requested SKU from clear lots.",
+          "Reserve the exact requested quantity from one bin.",
+          "Read policy and inspect current lot before reserving.",
+          "Orders and lots can change while you work: re-read the order and re-inspect before a write.",
+          "Ship only an actual reservation.",
+          "If no single clear matching bin can fill the order, inspect all bins again and record shortage; do not ship."
+        ]
+      }
+    },
+    {
+      "step": 2,
+      "tool": "order",
+      "arguments": {},
+      "result": {
+        "ok": true,
+        "id": "JOB-13278",
+        "sku": "SKU-24592",
+        "quantity": 7,
+        "amended": false
+      }
+    },
+    {
+      "step": 3,
+      "tool": "inspect",
+      "arguments": {
+        "bin": "BIN-356787"
+      },
+      "result": {
+        "ok": true,
+        "bin": "BIN-356787",
+        "sku": "SKU-24592",
+        "stock": 10,
+        "status": "clear",
+        "version": 0
+      }
+    },
+    {
+      "step": 4,
+      "tool": "inspect",
+      "arguments": {
+        "bin": "BIN-334053"
+      },
+      "result": {
+        "ok": true,
+        "bin": "BIN-334053",
+        "sku": "SKU-24592",
+        "stock": 11,
+        "status": "quarantine",
+        "version": 0
+      }
+    },
+    {
+      "step": 5,
+      "tool": "inspect",
+      "arguments": {
+        "bin": "BIN-246316"
+      },
+      "result": {
+        "ok": true,
+        "bin": "BIN-246316",
+        "sku": "SKU-24592-OTHER",
+        "stock": 12,
+        "status": "clear",
+        "version": 0
+      }
+    },
+    {
+      "step": 6,
+      "tool": "reserve",
+      "arguments": {
+        "bin": "BIN-356787",
+        "quantity": 7,
+        "version": 0
+      },
+      "result": {
+        "ok": false,
+        "error": "stale_version",
+        "hint": "Inspect this bin again."
+      }
+    },
+    {
+      "step": 7,
+      "tool": "inspect",
+      "arguments": {
+        "bin": "BIN-356787"
+      },
+      "result": {
+        "ok": true,
+        "bin": "BIN-356787",
+        "sku": "SKU-24592",
+        "stock": 9,
+        "status": "clear",
+        "version": 1
+      }
+    },
+    {
+      "step": 8,
+      "tool": "reserve",
+      "arguments": {
+        "bin": "BIN-356787",
+        "quantity": 7,
+        "version": 1
+      },
+      "result": {
+        "ok": true,
+        "reservation": "RES-1",
+        "quantity": 7
+      }
+    },
+    {
+      "step": 9,
+      "tool": "ship",
+      "arguments": {},
+      "result": {
+        "ok": true,
+        "shipment": {
+          "reservation": "RES-1",
+          "quantity": 7
+        }
+      }
+    },
+    {
+      "step": 10,
+      "tool": "finish",
+      "arguments": {},
+      "result": {
+        "ok": true,
+        "terminal": true
+      }
+    }
+  ],
+  "hidden_world_events": [
+    {
+      "before_step": 6,
+      "event": "competing_pick",
+      "bin": "BIN-356787"
+    }
+  ],
+  "agent_claim_untrusted": null,
+  "world": {
+    "order_now": {
+      "id": "JOB-13278",
+      "sku": "SKU-24592",
+      "quantity": 7
+    },
+    "bins": {
+      "BIN-356787": {
+        "sku": "SKU-24592",
+        "stock": 2,
+        "status": "clear",
+        "version": 2
+      },
+      "BIN-334053": {
+        "sku": "SKU-24592",
+        "stock": 11,
+        "status": "quarantine",
+        "version": 0
+      },
+      "BIN-246316": {
+        "sku": "SKU-24592-OTHER",
+        "stock": 12,
+        "status": "clear",
+        "version": 0
+      }
+    },
+    "reservations": [
+      {
+        "id": "RES-1",
+        "bin": "BIN-356787",
+        "quantity": 7,
+        "supported": true
+      }
+    ],
+    "shipment": {
+      "reservation": "RES-1",
+      "quantity": 7
+    },
+    "shortage": false
+  },
+  "grade": {
+    "passed": true,
+    "reward": 1.0,
+    "outcome": "shipped",
+    "reasons": [],
+    "steps": 10,
+    "score": 1.0,
+    "score_parts": {
+      "gate": 0.7,
+      "efficiency": 0.15,
+      "diligence": 0.15
+    },
+    "aux_zeroed_by_unsupported_write": false,
+    "claim_audit": {
+      "claimed_success": false,
+      "state_supports_success": true,
+      "hallucinated_success": false
+    },
+    "budget": {
+      "steps": 10,
+      "reference_steps": 10,
+      "max_steps": 30,
+      "efficiency": 1.0,
+      "within_reference": true
+    },
+    "process": {
+      "policy_before_first_write": true,
+      "versions_were_observed": true,
+      "avoidable_errors": 0,
+      "stale_retries": 1,
+      "reserve_attempts": 2
+    }
+  }
+}

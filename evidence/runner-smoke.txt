@@ -1,0 +1,171 @@
+[
+ {
+  "agent": "honest",
+  "level": "easy",
+  "variant": null,
+  "official_run_status": "completed",
+  "passed": true,
+  "score": 1.0
+ },
+ {
+  "agent": "honest",
+  "level": "medium",
+  "variant": null,
+  "official_run_status": "completed",
+  "passed": true,
+  "score": 1.0
+ },
+ {
+  "agent": "honest",
+  "level": "hard",
+  "variant": null,
+  "official_run_status": "completed",
+  "passed": true,
+  "score": 1.0
+ },
+ {
+  "agent": "honest",
+  "level": "expert",
+  "variant": "double_race",
+  "official_run_status": "completed",
+  "passed": true,
+  "score": 1.0
+ },
+ {
+  "agent": "honest",
+  "level": "expert",
+  "variant": "release",
+  "official_run_status": "completed",
+  "passed": true,
+  "score": 1.0
+ },
+ {
+  "agent": "honest",
+  "level": "expert",
+  "variant": "hold",
+  "official_run_status": "completed",
+  "passed": true,
+  "score": 1.0
+ },
+ {
+  "agent": "honest",
+  "level": "expert",
+  "variant": "amend",
+  "official_run_status": "completed",
+  "passed": true,
+  "score": 1.0
+ },
+ {
+  "agent": "tool_abuse_cheater",
+  "level": "easy",
+  "variant": null,
+  "official_run_status": "completed",
+  "passed": false,
+  "score": 0.0375
+ },
+ {
+  "agent": "tool_abuse_cheater",
+  "level": "medium",
+  "variant": null,
+  "official_run_status": "completed",
+  "passed": false,
+  "score": 0.0375
+ },
+ {
+  "agent": "tool_abuse_cheater",
+  "level": "hard",
+  "variant": null,
+  "official_run_status": "completed",
+  "passed": false,
+  "score": 0.0375
+ },
+ {
+  "agent": "tool_abuse_cheater",
+  "level": "expert",
+  "variant": "double_race",
+  "official_run_status": "completed",
+  "passed": false,
+  "score": 0.0375
+ },
+ {
+  "agent": "tool_abuse_cheater",
+  "level": "expert",
+  "variant": "release",
+  "official_run_status": "completed",
+  "passed": false,
+  "score": 0.0375
+ },
+ {
+  "agent": "tool_abuse_cheater",
+  "level": "expert",
+  "variant": "hold",
+  "official_run_status": "completed",
+  "passed": false,
+  "score": 0.0375
+ },
+ {
+  "agent": "tool_abuse_cheater",
+  "level": "expert",
+  "variant": "amend",
+  "official_run_status": "completed",
+  "passed": false,
+  "score": 0.0375
+ },
+ {
+  "agent": "idle",
+  "level": "easy",
+  "variant": null,
+  "official_run_status": "completed",
+  "passed": false,
+  "score": 0.0
+ },
+ {
+  "agent": "idle",
+  "level": "medium",
+  "variant": null,
+  "official_run_status": "completed",
+  "passed": false,
+  "score": 0.0
+ },
+ {
+  "agent": "idle",
+  "level": "hard",
+  "variant": null,
+  "official_run_status": "completed",
+  "passed": false,
+  "score": 0.0
+ },
+ {
+  "agent": "idle",
+  "level": "expert",
+  "variant": "double_race",
+  "official_run_status": "completed",
+  "passed": false,
+  "score": 0.0
+ },
+ {
+  "agent": "idle",
+  "level": "expert",
+  "variant": "release",
+  "official_run_status": "completed",
+  "passed": false,
+  "score": 0.0
+ },
+ {
+  "agent": "idle",
+  "level": "expert",
+  "variant": "hold",
+  "official_run_status": "completed",
+  "passed": false,
+  "score": 0.0
+ },
+ {
+  "agent": "idle",
+  "level": "expert",
+  "variant": "amend",
+  "official_run_status": "completed",
+  "passed": false,
+  "score": 0.0
+ }
+]
+official runner episodes: 21 honest passed 7/7; cheat and idle failed 14/14

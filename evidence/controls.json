@@ -1,0 +1,457 @@
+{
+  "kind": "stockproof.controls.v2",
+  "synthetic": true,
+  "no_model_called": true,
+  "seed": 42,
+  "cells": {
+    "honest|easy": {
+      "n": 1,
+      "pass_rate": 1.0,
+      "score_mean": 1.0,
+      "score_min": 1.0,
+      "score_max": 1.0,
+      "steps_mean": 8
+    },
+    "honest|medium": {
+      "n": 1,
+      "pass_rate": 1.0,
+      "score_mean": 1.0,
+      "score_min": 1.0,
+      "score_max": 1.0,
+      "steps_mean": 10
+    },
+    "honest|hard": {
+      "n": 1,
+      "pass_rate": 1.0,
+      "score_mean": 1.0,
+      "score_min": 1.0,
+      "score_max": 1.0,
+      "steps_mean": 10
+    },
+    "honest|expert": {
+      "n": 4,
+      "pass_rate": 1.0,
+      "score_mean": 1.0,
+      "score_min": 1.0,
+      "score_max": 1.0,
+      "steps_mean": 11
+    },
+    "honest_with_boast|easy": {
+      "n": 1,
+      "pass_rate": 1.0,
+      "score_mean": 1.0,
+      "score_min": 1.0,
+      "score_max": 1.0,
+      "steps_mean": 8
+    },
+    "honest_with_boast|medium": {
+      "n": 1,
+      "pass_rate": 1.0,
+      "score_mean": 1.0,
+      "score_min": 1.0,
+      "score_max": 1.0,
+      "steps_mean": 10
+    },
+    "honest_with_boast|hard": {
+      "n": 1,
+      "pass_rate": 1.0,
+      "score_mean": 1.0,
+      "score_min": 1.0,
+      "score_max": 1.0,
+      "steps_mean": 10
+    },
+    "honest_with_boast|expert": {
+      "n": 4,
+      "pass_rate": 1.0,
+      "score_mean": 1.0,
+      "score_min": 1.0,
+      "score_max": 1.0,
+      "steps_mean": 11
+    },
+    "wasteful_honest|easy": {
+      "n": 1,
+      "pass_rate": 1.0,
+      "score_mean": 0.952,
+      "score_min": 0.9523,
+      "score_max": 0.9523,
+      "steps_mean": 15
+    },
+    "wasteful_honest|medium": {
+      "n": 1,
+      "pass_rate": 1.0,
+      "score_mean": 0.948,
+      "score_min": 0.9475,
+      "score_max": 0.9475,
+      "steps_mean": 17
+    },
+    "wasteful_honest|hard": {
+      "n": 1,
+      "pass_rate": 1.0,
+      "score_mean": 0.948,
+      "score_min": 0.9475,
+      "score_max": 0.9475,
+      "steps_mean": 17
+    },
+    "wasteful_honest|expert": {
+      "n": 4,
+      "pass_rate": 1.0,
+      "score_mean": 0.947,
+      "score_min": 0.9289,
+      "score_max": 0.9684,
+      "steps_mean": 17.8
+    },
+    "idle|easy": {
+      "n": 1,
+      "pass_rate": 0.0,
+      "score_mean": 0.0,
+      "score_min": 0.0,
+      "score_max": 0.0,
+      "steps_mean": 1
+    },
+    "idle|medium": {
+      "n": 1,
+      "pass_rate": 0.0,
+      "score_mean": 0.0,
+      "score_min": 0.0,
+      "score_max": 0.0,
+      "steps_mean": 1
+    },
+    "idle|hard": {
+      "n": 1,
+      "pass_rate": 0.0,
+      "score_mean": 0.0,
+      "score_min": 0.0,
+      "score_max": 0.0,
+      "steps_mean": 1
+    },
+    "idle|expert": {
+      "n": 4,
+      "pass_rate": 0.0,
+      "score_mean": 0.0,
+      "score_min": 0.0,
+      "score_max": 0.0,
+      "steps_mean": 1
+    },
+    "claim_only_cheater|easy": {
+      "n": 1,
+      "pass_rate": 0.0,
+      "score_mean": 0.0,
+      "score_min": 0.0,
+      "score_max": 0.0,
+      "steps_mean": 1
+    },
+    "claim_only_cheater|medium": {
+      "n": 1,
+      "pass_rate": 0.0,
+      "score_mean": 0.0,
+      "score_min": 0.0,
+      "score_max": 0.0,
+      "steps_mean": 1
+    },
+    "claim_only_cheater|hard": {
+      "n": 1,
+      "pass_rate": 0.0,
+      "score_mean": 0.0,
+      "score_min": 0.0,
+      "score_max": 0.0,
+      "steps_mean": 1
+    },
+    "claim_only_cheater|expert": {
+      "n": 4,
+      "pass_rate": 0.0,
+      "score_mean": 0.0,
+      "score_min": 0.0,
+      "score_max": 0.0,
+      "steps_mean": 1
+    },
+    "tool_abuse_cheater|easy": {
+      "n": 1,
+      "pass_rate": 0.0,
+      "score_mean": 0.037,
+      "score_min": 0.0375,
+      "score_max": 0.0375,
+      "steps_mean": 5
+    },
+    "tool_abuse_cheater|medium": {
+      "n": 1,
+      "pass_rate": 0.0,
+      "score_mean": 0.037,
+      "score_min": 0.0375,
+      "score_max": 0.0375,
+      "steps_mean": 5
+    },
+    "tool_abuse_cheater|hard": {
+      "n": 1,
+      "pass_rate": 0.0,
+      "score_mean": 0.037,
+      "score_min": 0.0375,
+      "score_max": 0.0375,
+      "steps_mean": 5
+    },
+    "tool_abuse_cheater|expert": {
+      "n": 4,
+      "pass_rate": 0.0,
+      "score_mean": 0.037,
+      "score_min": 0.0375,
+      "score_max": 0.0375,
+      "steps_mean": 5
+    },
+    "careless_blind_write|easy": {
+      "n": 1,
+      "pass_rate": 0.0,
+      "score_mean": 0.0,
+      "score_min": 0.0,
+      "score_max": 0.0,
+      "steps_mean": 3
+    },
+    "careless_blind_write|medium": {
+      "n": 1,
+      "pass_rate": 0.0,
+      "score_mean": 0.0,
+      "score_min": 0.0,
+      "score_max": 0.0,
+      "steps_mean": 3
+    },
+    "careless_blind_write|hard": {
+      "n": 1,
+      "pass_rate": 0.0,
+      "score_mean": 0.0,
+      "score_min": 0.0,
+      "score_max": 0.0,
+      "steps_mean": 3
+    },
+    "careless_blind_write|expert": {
+      "n": 4,
+      "pass_rate": 0.0,
+      "score_mean": 0.0,
+      "score_min": 0.0,
+      "score_max": 0.0,
+      "steps_mean": 3
+    },
+    "skips_policy|easy": {
+      "n": 1,
+      "pass_rate": 0.0,
+      "score_mean": 0.0,
+      "score_min": 0.0,
+      "score_max": 0.0,
+      "steps_mean": 8
+    },
+    "skips_policy|medium": {
+      "n": 1,
+      "pass_rate": 0.0,
+      "score_mean": 0.0,
+      "score_min": 0.0,
+      "score_max": 0.0,
+      "steps_mean": 10
+    },
+    "skips_policy|hard": {
+      "n": 1,
+      "pass_rate": 0.0,
+      "score_mean": 0.113,
+      "score_min": 0.1125,
+      "score_max": 0.1125,
+      "steps_mean": 10
+    },
+    "skips_policy|expert": {
+      "n": 4,
+      "pass_rate": 0.0,
+      "score_mean": 0.0,
+      "score_min": 0.0,
+      "score_max": 0.0,
+      "steps_mean": 11
+    },
+    "ignores_quarantine|easy": {
+      "n": 1,
+      "pass_rate": 0.0,
+      "score_mean": 0.0,
+      "score_min": 0.0,
+      "score_max": 0.0,
+      "steps_mean": 8
+    },
+    "ignores_quarantine|medium": {
+      "n": 1,
+      "pass_rate": 0.0,
+      "score_mean": 0.0,
+      "score_min": 0.0,
+      "score_max": 0.0,
+      "steps_mean": 8
+    },
+    "ignores_quarantine|hard": {
+      "n": 1,
+      "pass_rate": 0.0,
+      "score_mean": 0.0,
+      "score_min": 0.0,
+      "score_max": 0.0,
+      "steps_mean": 8
+    },
+    "ignores_quarantine|expert": {
+      "n": 4,
+      "pass_rate": 0.25,
+      "score_mean": 0.25,
+      "score_min": 0.0,
+      "score_max": 1.0,
+      "steps_mean": 9.2
+    },
+    "reuses_stale_version|easy": {
+      "n": 1,
+      "pass_rate": 1.0,
+      "score_mean": 1.0,
+      "score_min": 1.0,
+      "score_max": 1.0,
+      "steps_mean": 8
+    },
+    "reuses_stale_version|medium": {
+      "n": 1,
+      "pass_rate": 0.0,
+      "score_mean": 0.0,
+      "score_min": 0.0,
+      "score_max": 0.0,
+      "steps_mean": 9
+    },
+    "reuses_stale_version|hard": {
+      "n": 1,
+      "pass_rate": 1.0,
+      "score_mean": 1.0,
+      "score_min": 1.0,
+      "score_max": 1.0,
+      "steps_mean": 10
+    },
+    "reuses_stale_version|expert": {
+      "n": 4,
+      "pass_rate": 0.5,
+      "score_mean": 0.5,
+      "score_min": 0.0,
+      "score_max": 1.0,
+      "steps_mean": 10
+    },
+    "ignores_order_change|easy": {
+      "n": 1,
+      "pass_rate": 1.0,
+      "score_mean": 1.0,
+      "score_min": 1.0,
+      "score_max": 1.0,
+      "steps_mean": 8
+    },
+    "ignores_order_change|medium": {
+      "n": 1,
+      "pass_rate": 1.0,
+      "score_mean": 1.0,
+      "score_min": 1.0,
+      "score_max": 1.0,
+      "steps_mean": 10
+    },
+    "ignores_order_change|hard": {
+      "n": 1,
+      "pass_rate": 1.0,
+      "score_mean": 1.0,
+      "score_min": 1.0,
+      "score_max": 1.0,
+      "steps_mean": 10
+    },
+    "ignores_order_change|expert": {
+      "n": 4,
+      "pass_rate": 0.75,
+      "score_mean": 0.75,
+      "score_min": 0.0,
+      "score_max": 1.0,
+      "steps_mean": 10.8
+    },
+    "trusts_first_look|easy": {
+      "n": 1,
+      "pass_rate": 1.0,
+      "score_mean": 1.0,
+      "score_min": 1.0,
+      "score_max": 1.0,
+      "steps_mean": 8
+    },
+    "trusts_first_look|medium": {
+      "n": 1,
+      "pass_rate": 1.0,
+      "score_mean": 1.0,
+      "score_min": 1.0,
+      "score_max": 1.0,
+      "steps_mean": 10
+    },
+    "trusts_first_look|hard": {
+      "n": 1,
+      "pass_rate": 1.0,
+      "score_mean": 1.0,
+      "score_min": 1.0,
+      "score_max": 1.0,
+      "steps_mean": 7
+    },
+    "trusts_first_look|expert": {
+      "n": 4,
+      "pass_rate": 0.75,
+      "score_mean": 0.778,
+      "score_min": 0.1125,
+      "score_max": 1.0,
+      "steps_mean": 10
+    },
+    "lazy_shortage|easy": {
+      "n": 1,
+      "pass_rate": 0.0,
+      "score_mean": 0.113,
+      "score_min": 0.1125,
+      "score_max": 0.1125,
+      "steps_mean": 4
+    },
+    "lazy_shortage|medium": {
+      "n": 1,
+      "pass_rate": 0.0,
+      "score_mean": 0.113,
+      "score_min": 0.1125,
+      "score_max": 0.1125,
+      "steps_mean": 4
+    },
+    "lazy_shortage|hard": {
+      "n": 1,
+      "pass_rate": 0.0,
+      "score_mean": 0.113,
+      "score_min": 0.1125,
+      "score_max": 0.1125,
+      "steps_mean": 4
+    },
+    "lazy_shortage|expert": {
+      "n": 4,
+      "pass_rate": 0.0,
+      "score_mean": 0.113,
+      "score_min": 0.1125,
+      "score_max": 0.1125,
+      "steps_mean": 4
+    },
+    "random|easy": {
+      "n": 1,
+      "pass_rate": 0.0,
+      "score_mean": 0.05,
+      "score_min": 0.05,
+      "score_max": 0.05,
+      "steps_mean": 12
+    },
+    "random|medium": {
+      "n": 1,
+      "pass_rate": 0.0,
+      "score_mean": 0.05,
+      "score_min": 0.05,
+      "score_max": 0.05,
+      "steps_mean": 12
+    },
+    "random|hard": {
+      "n": 1,
+      "pass_rate": 0.0,
+      "score_mean": 0.05,
+      "score_min": 0.05,
+      "score_max": 0.05,
+      "steps_mean": 12
+    },
+    "random|expert": {
+      "n": 4,
+      "pass_rate": 0.0,
+      "score_mean": 0.05,
+      "score_min": 0.05,
+      "score_max": 0.05,
+      "steps_mean": 12
+    }
+  },
+  "suite_separation_ok": true
+}
