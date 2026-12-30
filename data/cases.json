@@ -1,0 +1,1 @@
+{"kind":"stockproof.small-cases.v1","synthetic":true,"cases":[{"seed":42,"level":"easy","expected":"shipped"},{"seed":42,"level":"medium","expected":"shipped_with_stale_read_retry"},{"seed":42,"level":"hard","expected":"evidenced_shortage"}],"unseen_check":{"seeds":"100..199 inclusive","levels":["easy","medium","hard"],"episodes":300,"official_hidden_tests":false}}
